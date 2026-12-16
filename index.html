@@ -9,7 +9,7 @@
 <meta name="description" content="Loak — talleres y retiros para dormir mejor. Reserva tu plaza.">
 <title>LOAK Sleep Wellness</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300;1,9..144,400&family=Jost:wght@200;300;400;500&family=Space+Mono:wght@400&display=swap">
-<script>document.documentElement.classList.add("js"); if (!/^#(eventos|servicios|hoteles|contacto|privacidad|aprende)/.test(location.hash)) document.documentElement.classList.add("locked");</script>
+<script>document.documentElement.classList.add("js"); if (!/^#(eventos|servicios|hoteles|contacto|privacidad|aprende|petilla)/.test(location.hash)) document.documentElement.classList.add("locked");</script>
 
 <style>
 :root {
@@ -605,6 +605,31 @@ html.locked, html.locked body { overflow: hidden; }
 <script src="./aprende-theory.js" defer></script>
 <script src="./aprende-model.js" defer></script>
 <script src="./aprende.js" defer></script>
+<style>
+.petilla-banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem; padding:clamp(1.5rem,4vw,3rem); margin:1.5rem 0 2.5rem; border-radius:24px; background:#043b49; color:#fff; }
+.petilla-banner h3 { font-family:var(--serif); font-size:clamp(1.7rem,4vw,2.7rem); font-weight:300; line-height:1.15; margin:.4rem 0; }
+.petilla-banner p { color:#d1fcf3; }
+.petilla-banner .btn { background:#d1fcf3; color:#043b49; }
+.petilla-kicker { font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; }
+.petilla-page { padding-top:clamp(9rem,15vw,12rem); }
+.petilla-head { max-width:860px; margin-bottom:2.5rem; }
+.petilla-head p { margin-top:1rem; max-width:720px; }
+.petilla-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.5rem,5vw,4rem); align-items:start; }
+.petilla-facts { display:flex; flex-wrap:wrap; gap:.65rem; margin:1.5rem 0; }
+.petilla-facts span { border:1px solid var(--rule); border-radius:999px; padding:.45rem .9rem; }
+.petilla-details h2,.petilla-form h2 { font-family:var(--serif); font-weight:300; font-size:2rem; line-height:1.2; margin-bottom:.75rem; }
+.petilla-details h3 { font-weight:500; margin:1.2rem 0 .25rem; }
+.petilla-details ul { padding-left:1.2rem; margin:.6rem 0 1.4rem; }
+.petilla-form .fgrid { margin-top:1.5rem; }
+.petilla-form .petilla-consent { display:flex; align-items:flex-start; gap:.65rem; font-size:.93rem; }
+.petilla-form .petilla-consent input { flex:none; width:1.15rem; height:1.15rem; margin:.25rem 0 0; }
+.petilla-form .petilla-consent label { font:inherit; letter-spacing:normal; text-transform:none; color:var(--text); }
+.petilla-form a,.petilla-details a { text-decoration:underline; text-underline-offset:3px; }
+.petilla-form .petilla-note { font-size:.9rem; color:var(--text-2); margin-top:.85rem; }
+.petilla-price { font-family:var(--serif); font-size:2.6rem; font-weight:300; line-height:1.1; }
+.petilla-feedback { margin-top:1rem; border:1px solid var(--rule); border-radius:12px; padding:.9rem; }
+@media(max-width:800px){.petilla-layout{grid-template-columns:1fr}.petilla-page{padding-top:10rem}}
+</style>
 </head>
 <body>
 
@@ -620,6 +645,7 @@ html.locked, html.locked body { overflow: hidden; }
   <a href="#inicio" class="brand">Loak</a>
   <div class="nav-links">
     <a href="#eventos" data-v="eventos">Próximos eventos</a>
+    <a href="#petilla" data-v="petilla">Retiro Petilla</a>
     <a href="#servicios" data-v="servicios">Servicios</a>
     <a href="#hoteles" data-v="hoteles">Para hoteles</a>
     <a href="#aprende" data-v="aprende">Aprende a dormir</a>
@@ -690,6 +716,10 @@ html.locked, html.locked body { overflow: hidden; }
 <!-- PRÓXIMO EVENTO -->
 <section id="proximo" class="proximo">
   <h2 class="big car-title">Próximo <em>evento.</em></h2>
+  <div class="wrap"><div class="petilla-banner" data-petilla-promo>
+  <div><span class="petilla-kicker">22–24 enero 2027 · Petilla de Aragón</span><h3>El ritmo de Cajal</h3><p>Retiro del sueño y bienestar · 330 € por persona · 8 plazas de aforo</p></div>
+  <a href="#petilla" class="btn">Ver retiro e inscribirme</a>
+</div></div>
   <div class="car" id="car" tabindex="0" aria-roledescription="carrusel" aria-label="Próximos eventos"></div>
   <div class="car-bar">
     <div class="dots" id="dots"></div>
@@ -730,9 +760,62 @@ html.locked, html.locked body { overflow: hidden; }
   <section class="evt pad">
     <div class="wrap">
       <h2 class="big">Próximos <em>eventos.</em></h2>
+      <div class="petilla-banner" data-petilla-promo>
+  <div><span class="petilla-kicker">22–24 enero 2027 · Petilla de Aragón</span><h3>El ritmo de Cajal</h3><p>Retiro del sueño y bienestar · 330 € por persona · 8 plazas de aforo</p></div>
+  <a href="#petilla" class="btn">Ver retiro e inscribirme</a>
+</div>
       <div class="grid" id="evFuture"></div>
       <h3 class="ev-sub">Pasados</h3>
       <div class="grid" id="evPast"></div>
+    </div>
+  </section>
+</main>
+
+<main id="v-petilla" class="view" hidden>
+  <section class="petilla-page pad">
+    <div class="wrap">
+      <header class="petilla-head">
+        <p class="petilla-kicker">LOAK · El ritmo de Cajal · 22–24 enero 2027</p>
+        <h1 class="big">Retiro del sueño <em>y bienestar.</em></h1>
+        <p>Un fin de semana en Petilla de Aragón para comprender tu sueño, desconectar de la rutina y descubrir cómo cuidar tu descanso. Ciencia, naturaleza y bienestar en la cuna de Santiago Ramón y Cajal.</p>
+        <div class="petilla-facts"><span>3 días</span><span>2 noches · pensión completa</span><span>8 plazas de aforo</span></div>
+      </header>
+      <div class="petilla-layout">
+        <div class="petilla-details">
+          <h2>Tu fin de semana, día a día</h2>
+          <h3>Viernes 22 · Llegar y desconectar</h3><p>Recepción, dinámicas de presentación, cena de bienvenida y alojamiento.</p>
+          <h3>Sábado 23 · Conocer, experimentar y descansar</h3><p>Desayuno, museo de Ramón y Cajal, recorrido por el Bosque Neuronal, comida, yoga y dinámicas LOAK, cena y alojamiento.</p>
+          <h3>Domingo 24 · Integrar y volver a casa</h3><p>Desayuno, yoga, dinámicas de cierre, comida de despedida y regreso a casa.</p>
+          <p class="petilla-note" style="margin-top:1rem">Programa orientativo. Senderismo y observación de estrellas son actividades adicionales posibles, sujetas a disponibilidad y meteorología.</p>
+          <h2 style="margin-top:2rem">Qué incluye</h2>
+          <ul><li>Dos noches en habitación doble compartida en el Hostal Don Santiago Ramón y Cajal.</li><li>Pensión completa: seis servicios de restauración desde la cena del viernes hasta la comida del domingo.</li><li>Yoga, dinámicas educativas de LOAK y programa de visitas previsto.</li></ul>
+          <p>Desplazamiento hasta Petilla no incluido. Experiencia educativa y de bienestar, no un tratamiento sanitario.</p>
+          <p style="margin-top:1.5rem">¿Dudas? <a href="mailto:loak.salud@gmail.com">loak.salud@gmail.com</a> · <a href="https://wa.me/34688805061" target="_blank" rel="noopener noreferrer">688 80 50 61</a>.</p>
+        </div>
+        <div>
+          <form class="ctc-form petilla-form" id="petillaForm" name="petilla-2027" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="petilla-2027">
+            <p class="hp" aria-hidden="true"><label>No rellenar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+            <h2>Solicita tu plaza</h2>
+            <p class="petilla-price">330 €</p><p>Por persona · IVA incluido</p>
+            <p class="petilla-note">Inscripciones previstas hasta el 10 de enero de 2027. Esta solicitud no implica pago ni reserva confirmada. Te contactaremos para confirmar disponibilidad y comunicar las condiciones.</p>
+            <div class="fgrid">
+              <div class="field full"><label for="p-name">Nombre y apellidos *</label><input id="p-name" name="nombre" autocomplete="name" required maxlength="120"></div>
+              <div class="field"><label for="p-email">Correo electrónico *</label><input id="p-email" type="email" name="email" autocomplete="email" required maxlength="254"></div>
+              <div class="field"><label for="p-tel">Teléfono *</label><input id="p-tel" type="tel" name="telefono" autocomplete="tel" required maxlength="30"></div>
+              <div class="field full"><label for="p-count">Número de personas *</label><select id="p-count" name="personas" required><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option><option value="6">6 personas</option><option value="7">7 personas</option><option value="8">8 personas</option></select></div>
+              <div class="field full"><label for="p-source">¿Cómo nos has conocido? (opcional)</label><select id="p-source" name="origen"><option value="">Selecciona una opción</option><option>Redes sociales de LOAK</option><option>Fundación Emplea / El Bosque Neuronal</option><option>Rincón del Yoga</option><option>Bilbao Planes y Ocio</option><option>Cartel o recomendación</option><option>Otro</option></select></div>
+              <div class="field full petilla-consent"><input type="checkbox" id="p-consent" name="acepta_privacidad" value="si" required><label for="p-consent">He leído la <a href="#privacidad" target="_blank" rel="noopener">política de privacidad</a> y acepto el tratamiento de mis datos para gestionar esta solicitud. Entiendo que mi plaza está pendiente de confirmación. *</label></div>
+            </div>
+            <p class="petilla-note">Importe orientativo del grupo: <strong id="petillaTotal">330 €</strong>. No se realiza ningún cargo.</p>
+            <button type="submit" class="btn go" id="petillaSubmit">Solicitar plaza</button>
+            <p id="petillaStatus" class="petilla-feedback" role="status" aria-live="polite" hidden></p>
+            <p class="petilla-note">Responsable: Asociación Estudiantil Junior Empresa Doka. Utilizaremos estos datos únicamente para gestionar tu solicitud. Puedes ejercer tus derechos escribiendo a loak.salud@gmail.com.</p>
+          </form>
+          <p id="petillaClosed" class="petilla-feedback" hidden>El plazo previsto de inscripción ha terminado. Consulta disponibilidad por <a href="mailto:loak.salud@gmail.com">correo electrónico</a>.</p>
+          <p class="petilla-note" style="margin-top:1rem">Si tienes problemas con el formulario, solicita tu plaza directamente por <a href="mailto:loak.salud@gmail.com?subject=Solicitud%20de%20plaza%20Petilla">correo</a> o <a href="https://wa.me/34688805061?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20retiro%20de%20Petilla" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -757,7 +840,7 @@ html.locked, html.locked body { overflow: hidden; }
             <h3>Retiro <em>del sueño</em></h3>
             <p>Un fin de semana diseñado por tu reloj biológico.</p>
           </div>
-          <div class="fgo"><div class="chips"><span>Casas rurales</span><span>8–14 personas</span></div><a href="#contacto" class="btn" data-interes="Retiro del sueño">Reservar retiro</a></div>
+          <div class="fgo"><div class="chips"><span>Casas rurales</span><span>8–14 personas</span></div><a href="#petilla" class="btn">Ver retiro de Petilla</a></div>
         </article>
         
       </div>
@@ -909,6 +992,7 @@ html.locked, html.locked body { overflow: hidden; }
       <h3>2. Qué datos recogemos</h3>
       <ul>
         <li><b>Formulario de contacto:</b> nombre, email, el servicio que te interesa y tu mensaje.</li>
+        <li><b>Preinscripción al retiro:</b> nombre y apellidos, email, teléfono, número de personas y, opcionalmente, cómo nos has conocido. Se utilizan para gestionar la solicitud y confirmar disponibilidad; no solicitamos datos de salud ni de pago.</li>
         <li><b>WhatsApp:</b> si pulsas «Reservar» o el botón de WhatsApp, se abre la aplicación de WhatsApp (Meta). Lo que nos escribas allí también lo trata WhatsApp según su propia política.</li>
       </ul>
 
@@ -924,7 +1008,7 @@ html.locked, html.locked body { overflow: hidden; }
       <h3>6. Con quién se comparten</h3>
       <p>No cedemos tus datos a terceros salvo obligación legal. Usamos estos proveedores, que pueden tratar datos fuera del Espacio Económico Europeo con las garantías que exige el RGPD:</p>
       <ul>
-        <li><b>Netlify</b>: alojamiento de la web y recepción del formulario de contacto.</li>
+        <li><b>Netlify</b>: alojamiento de la web y recepción de los formularios de contacto y preinscripción.</li>
         <li><b>WhatsApp (Meta)</b>: mensajería, solo si decides escribirnos por ahí.</li>
         <li><b>Google Fonts</b> y <b>Unsplash</b>: tipografías e imágenes. Al cargarlas, tu navegador les envía tu dirección IP.</li>
       </ul>
@@ -1314,7 +1398,7 @@ document.getElementById("waNum").textContent = "+34 688 72 31 93";
 document.getElementById("waContact").href = waLink("Hola, quiero información sobre LOAK.");
 
 /* ── Pestañas ── */
-const VIEWS = ["inicio", "eventos", "servicios", "hoteles", "contacto", "privacidad", "aprende"];
+const VIEWS = ["inicio", "eventos", "servicios", "hoteles", "contacto", "privacidad", "aprende", "petilla"];
 function route() {
   const h = location.hash.slice(1);
   current = VIEWS.includes(h) ? h : "inicio";
@@ -1348,6 +1432,50 @@ ctc.addEventListener("submit", async e => {
     err.hidden = false; go.disabled = false; go.textContent = "Enviar";
   }
 });
+
+/* Preinscripción Petilla: sin pago ni plazas confirmadas automáticamente. */
+const petillaForm = document.getElementById("petillaForm");
+const petillaButton = document.getElementById("petillaSubmit");
+const petillaStatus = document.getElementById("petillaStatus");
+const petillaCount = document.getElementById("p-count");
+const petillaDeadline = new Date("2027-01-11T00:00:00+01:00");
+const petillaClosed = () => Date.now() >= petillaDeadline.getTime();
+function petillaCheckDeadline() {
+  const closed = petillaClosed();
+  if (closed) {
+    petillaForm.hidden = true;
+    document.getElementById("petillaClosed").hidden = false;
+    document.querySelectorAll("[data-petilla-promo]").forEach(el => { el.hidden = true; });
+  }
+  return closed;
+}
+petillaCount.addEventListener("change", () => {
+  document.getElementById("petillaTotal").textContent = (330 * Number(petillaCount.value)).toLocaleString("es-ES") + " €";
+});
+petillaForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (petillaCheckDeadline() || !petillaForm.reportValidity()) return;
+  petillaStatus.hidden = false;
+  // Netlify removes this attribute when it detects the static form at build time.
+  if (petillaForm.hasAttribute("data-netlify")) {
+    petillaStatus.textContent = "El formulario no está disponible en este despliegue. Solicita tu plaza por correo o WhatsApp.";
+    return;
+  }
+  petillaButton.disabled = true;
+  petillaStatus.textContent = "Enviando solicitud…";
+  try {
+    const response = await fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(new FormData(petillaForm)).toString()});
+    if (!response.ok) throw new Error("Error de envío");
+    petillaForm.reset();
+    document.getElementById("petillaTotal").textContent = "330 €";
+    petillaStatus.textContent = "Solicitud recibida. Nos pondremos en contacto contigo para confirmar disponibilidad, condiciones y pago. Tu plaza todavía no está confirmada.";
+    petillaButton.textContent = "Solicitud enviada";
+  } catch (error) {
+    petillaStatus.textContent = "No hemos podido confirmar el envío. Inténtalo de nuevo o escríbenos a loak.salud@gmail.com.";
+    petillaButton.disabled = false;
+  }
+});
+petillaCheckDeadline();
 
 render(); renderList(); route(); restart();
 </script>
