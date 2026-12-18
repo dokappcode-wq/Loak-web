@@ -174,6 +174,7 @@ section { scroll-margin-top: 70px; }
   grid-template-areas: "a a b c" "d e e c"; }
 .hero-collage .tile { position: relative; overflow: hidden; border-radius: 22px; background: #072a33; }
 .hero-collage .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-collage .tile::after { content: ""; position: absolute; inset: 0; background: rgba(4,48,58,.3); pointer-events: none; }
 .hero-collage .t1 { grid-area: a; } .hero-collage .t2 { grid-area: b; } .hero-collage .t3 { grid-area: c; }
 .hero-collage .t4 { grid-area: d; } .hero-collage .t5 { grid-area: e; }
 .hero-sky::after { content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -573,7 +574,7 @@ html.locked, html.locked body { overflow: hidden; }
 .ex-panel { position: relative; overflow: hidden; isolation: isolate; border-radius: clamp(24px, 3vw, 40px); min-height: min(860px, 100svh);
   display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; color: #f3fffc; background: #072a33;
   padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.5rem) 0; }
-.ex-bg { position: absolute; inset: 0; z-index: -2; background: url("./video/luna.jpg") center / cover; transform: scale(1.05); }
+.ex-bg { position: absolute; inset: 0; z-index: -2; background: url("./video/noche.jpg") center / cover; transform: scale(1.05); }
 .ex-panel::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, rgba(3,24,31,.85) 0%, rgba(3,24,31,.4) 55%, rgba(3,24,31,.12) 100%), linear-gradient(to top, rgba(3,24,31,.8), transparent 45%); }
 .ex-copy { max-width: 640px; padding-top: clamp(2rem, 8vh, 5rem); }
@@ -592,7 +593,7 @@ html.locked, html.locked body { overflow: hidden; }
   isolation: isolate; scroll-snap-align: start; color: #fff; background: #072a33; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
 .ex-card:hover, .ex-card:focus-visible { transform: translateY(-8px); }
 .ex-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.ex-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(3,24,31,.82), rgba(3,24,31,0) 58%); }
+.ex-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(3,24,31,.82), rgba(3,24,31,0) 58%), rgba(4,48,58,.22); }
 .ex-card span { position: absolute; left: 0; right: 0; bottom: 1.4rem; padding: 0 1rem; text-align: center; }
 .ex-card b { display: block; font-weight: 400; font-size: 1rem; line-height: 1.2; }
 .ex-card small { display: block; margin-top: .35rem; font-family: var(--mono); font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
@@ -771,7 +772,7 @@ html.locked, html.locked body { overflow: hidden; }
     </div>
     <div class="ex-row" aria-label="Talleres, retiros y más">
       <a class="ex-card" href="#petilla" data-petilla-promo>
-        <video data-bg muted loop playsinline preload="none" poster="./video/colinas.jpg" src="./video/colinas.mp4" aria-hidden="true" tabindex="-1"></video>
+        <video data-bg muted loop playsinline preload="none" poster="./video/yoga.jpg" src="./video/yoga.mp4" aria-hidden="true" tabindex="-1"></video>
         <span><b>Retiro de Petilla</b><small>22–24 ene 2027</small></span>
       </a>
       <a class="ex-card" href="#eventos">
@@ -1197,8 +1198,9 @@ html.locked, html.locked body { overflow: hidden; }
       <h3 id="cookies">8. Cookies y almacenamiento local</h3>
       <p>No utilizamos cookies de análisis, de publicidad ni de seguimiento. Para recordar que has leído y aceptado el aviso legal y la política de privacidad, y para que no se te vuelva a mostrar la ventana de aceptación, guardamos un dato en el almacenamiento local de tu navegador (clave «loak-legal»). Es un almacenamiento estrictamente necesario, que no se envía a LOAK. El apartado «Aprende a dormir» guarda en tu navegador las lecciones, respuestas comprobadas, puntos, días de práctica, lecturas, ideas guardadas y hábitos que elijas, mediante almacenamiento local. Estos datos no se envían a LOAK ni se sincronizan entre dispositivos. Puedes borrarlos desde «Sobre el contenido y tu privacidad» dentro del apartado, o al borrar los datos del navegador.</p>
 
-      <h3>9. Créditos de las imágenes</h3>
+      <h3>9. Créditos de imágenes y vídeos</h3>
       <p>Fotografías de <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>, bajo licencia Unsplash: <a href="https://unsplash.com/photos/milky-way-over-mountain-landscape-at-night-L95xDkSSuWw" target="_blank" rel="noopener">Nathan Anderson</a>, <a href="https://unsplash.com/photos/white-bed-linen-near-window-Uxtsu5i_msE" target="_blank" rel="noopener">Sarah Brown</a> y <a href="https://unsplash.com/photos/sunrise-over-a-misty-forest-and-field-dVjhUni3PXA" target="_blank" rel="noopener">Lutz Stallknecht</a>.</p>
+      <p>Vídeos de <a href="https://mixkit.co" target="_blank" rel="noopener">Mixkit</a>, bajo la Mixkit Stock Video Free License: <a href="https://mixkit.co/free-stock-video/night-sky-with-stars-at-a-calm-lake-time-lapse-1704/" target="_blank" rel="noopener">cielo estrellado en un lago</a>, <a href="https://mixkit.co/free-stock-video/clouds-passing-over-the-moon-3147/" target="_blank" rel="noopener">nubes sobre la luna</a>, <a href="https://mixkit.co/free-stock-video/aurora-borealis-timelapse-4033/" target="_blank" rel="noopener">aurora boreal</a> y <a href="https://mixkit.co/free-stock-video/silhouette-of-a-woman-doing-yoga-at-sunset-4420/" target="_blank" rel="noopener">yoga al atardecer</a>. El resto de vídeos de fondo son animaciones propias de LOAK.</p>
 
       <p style="margin-top:2rem"><a href="#legal">Aviso legal y condiciones →</a></p>
       <p style="margin-top:1.5rem"><button type="button" class="btn go" data-legal-accept>Acepto y vuelvo al inicio</button></p>
