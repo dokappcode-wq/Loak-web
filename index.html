@@ -647,7 +647,9 @@ html.locked, html.locked body { overflow: hidden; }
 .petilla-hero-price { color:#fff; font-size:1.05rem; }
 .petilla-hero-price strong { font-size:1.6rem; font-weight:500; }
 .petilla-landscape { min-height:100%; width:100%; align-self:stretch; position:relative; background:radial-gradient(ellipse at 75% 22%,#5b9295 0%,#1d646c 30%,#043b49 75%); overflow:hidden; }
-.petilla-landscape svg { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; }
+.petilla-landscape video { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; }
+.petilla-landscape::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top, rgba(4,59,73,.75), rgba(4,59,73,0) 45%), linear-gradient(90deg, rgba(4,59,73,.55), rgba(4,59,73,0) 35%); }
+.petilla-landscape .petilla-art-label { z-index:1; }
 .petilla-landscape .petilla-art-label { position:absolute; bottom:1.3rem; right:1.5rem; left:1.5rem; color:#e2fff7; font-size:.69rem; text-align:right; letter-spacing:.08em; }
 .petilla-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; border:1px solid var(--pet-line); background:var(--pet-line); border-radius:20px; overflow:hidden; margin:1.1rem 0 3rem; }
 .petilla-facts div { padding:1.25rem 1rem; background:#fff; text-align:center; }
@@ -699,7 +701,7 @@ html.locked, html.locked body { overflow: hidden; }
 .petilla-feedback[data-state="error"] { background:#fff2df; border-color:#edd4a7; color:#724416; }
 .petilla-fallback { background:#edf4e9; color:#24464b; padding:1rem 1.2rem; border-radius:16px; margin-top:.85rem; font-size:.9rem; }
 .petilla-fallback a { color:#075965; font-weight:500; }
-@media(max-width:900px){.petilla-layout{grid-template-columns:1fr}.petilla-hero{grid-template-columns:1fr}.petilla-landscape{min-height:235px}.petilla-landscape svg{height:100%}.petilla-page{padding-top:8.5rem}}
+@media(max-width:900px){.petilla-layout{grid-template-columns:1fr}.petilla-hero{grid-template-columns:1fr}.petilla-landscape{min-height:235px}.petilla-landscape video{height:100%}.petilla-page{padding-top:8.5rem}}
 @media(max-width:540px){.petilla-hero{border-radius:22px}.petilla-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.petilla-experience-grid{gap:.65rem}.petilla-exp{padding:.85rem;min-height:0}.petilla-day{grid-template-columns:60px 1fr;gap:.7rem;padding:.7rem}.petilla-hero-actions{gap:.7rem}.petilla-hero .btn{width:100%;justify-content:center}.petilla-form{border-radius:20px}.petilla-form-column{scroll-margin-top:135px}}
 /* Parte legal: ventanas de aceptación y bloque informativo de protección de datos */
 #legalScrim { z-index:120; } #petillaScrim { z-index:110; }
@@ -878,26 +880,8 @@ html.locked, html.locked body { overflow: hidden; }
             <span class="petilla-hero-price"><strong>330 €</strong> / persona</span>
           </div>
         </div>
-        <div class="petilla-landscape" aria-hidden="true">
-          <svg viewBox="0 0 500 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="petSky" x1="0" x2="0.8" y1="0" y2="1"><stop stop-color="#073b49"/><stop offset=".62" stop-color="#377f83"/><stop offset="1" stop-color="#d0bc88"/></linearGradient>
-              <linearGradient id="petHill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#74bdad"/><stop offset="1" stop-color="#075965"/></linearGradient>
-              <radialGradient id="petGlow"><stop stop-color="#f8dfa5" stop-opacity=".85"/><stop offset="1" stop-color="#f8dfa5" stop-opacity="0"/></radialGradient>
-            </defs>
-            <rect width="500" height="480" fill="url(#petSky)"/>
-            <g fill="#e1fff4" opacity=".8"><circle cx="32" cy="65" r="1.5"/><circle cx="106" cy="108" r="1.8"/><circle cx="187" cy="36" r="1.5"/><circle cx="230" cy="95" r="1.1"/><circle cx="280" cy="31" r="1.3"/><circle cx="452" cy="63" r="2"/><circle cx="416" cy="142" r="1.2"/><circle cx="342" cy="55" r="1.1"/><circle cx="138" cy="53" r="1.2"/></g>
-            <circle cx="360" cy="106" r="91" fill="url(#petGlow)"/>
-            <path d="M383 54a57 57 0 1 0 27 94 58 58 0 0 1-27-94Z" fill="#f3e7c2"/>
-            <path d="M0 250 70 210 116 241 212 150 280 218 350 180 500 255V480H0Z" fill="#96bbae" opacity=".55"/>
-            <path d="M0 297 106 233 184 285 257 222 328 266 406 205 500 268V480H0Z" fill="url(#petHill)"/>
-            <path d="M0 348C100 280 168 343 250 315S402 278 500 326V480H0Z" fill="#12616b"/>
-            <path d="M0 393C92 351 180 419 286 364S402 352 500 391V480H0Z" fill="#07505c"/>
-            <path d="M0 440C102 392 199 458 296 419S411 410 500 432V480H0Z" fill="#043b49"/>
-            <g fill="#073c46" opacity=".9"><path d="m45 253-24 64h16l-24 54h64l-24-54h16Z"/><path d="m90 302-20 47h13l-21 46h56l-21-46h13Z"/><path d="m456 266-25 66h18l-27 59h68l-27-59h18Z"/></g>
-            <g stroke="#c7edce" fill="none" stroke-width="1.4" opacity=".55" stroke-linecap="round"><path d="M248 350q-10-70 4-120m-2 30-28-30-10-32m38 42 21-40 29-20m-49 90 41-15 17-28m-61 70-35-20-30-4m69-22 6-37m-37 16-22-9-17-25m89 29 32 4 22-13"/><path d="M252 230 246 178 228 152m18 26 15-37 25-16"/></g>
-            <g fill="#d8f6dd" opacity=".6"><circle cx="228" cy="152" r="3"/><circle cx="286" cy="125" r="3"/><circle cx="300" cy="180" r="2.5"/><circle cx="212" cy="198" r="2.5"/><circle cx="309" cy="227" r="3"/><circle cx="332" cy="227" r="2.5"/></g>
-          </svg>
+        <div class="petilla-landscape">
+          <video data-bg muted loop playsinline preload="none" poster="./video/yoga.jpg" src="./video/yoga.mp4" aria-label="Yoga al atardecer, vídeo en bucle" tabindex="-1"></video>
           <span class="petilla-art-label">Ciencia · Naturaleza · Descanso</span>
         </div>
       </header>
