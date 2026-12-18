@@ -249,8 +249,24 @@ html.locked, html.locked body { overflow: hidden; }
 .day li:hover .ico { transform: translateY(-4px) scale(1.06); background: #0a3a40; color: #fff; }
 .day svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .day .l { margin-top: 1rem; font-family: var(--serif); font-size: 1.15rem; font-weight: 400; line-height: 1.2; }
+/* Tira del día sobre vídeo (aurora), mismo estilo que el bloque de talleres */
+.dia.pad { padding-inline: clamp(10px, 1.4vw, 18px); padding-bottom: clamp(10px, 1.4vw, 18px); }
+.dia-panel { position: relative; overflow: hidden; isolation: isolate; border-radius: clamp(24px, 3vw, 40px); background: #072a33; color: #f3fffc;
+  padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5rem); }
+.dia-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.dia-panel::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(3,24,31,.72), rgba(3,24,31,.5) 45%, rgba(3,24,31,.78)); }
+.dia-panel .big { color: #f3fffc; }
+.dia .dia-panel .big em { color: #d1fcf3; }
+.dia-panel .day .t { color: rgba(243,255,252,.72); }
+.dia-panel .day .ico { background: rgba(3,24,31,.55); border-color: #d1fcf3; color: #d1fcf3; backdrop-filter: blur(4px); }
+.dia-panel .day li:hover .ico { background: #d1fcf3; color: #043b49; }
+.dia-panel .day .l { color: #f3fffc; }
+.dia-panel .day .tip { background: #f3fffc; color: #0a3a40; }
+.dia-panel .day .tip::before { background: #f3fffc; }
 @media (max-width: 760px) {
   .day { grid-template-columns: repeat(3, 1fr); row-gap: 2.5rem; }
+  .dia-panel { padding-bottom: 7rem; }
   .day-line { display: none; }
 }
 
@@ -405,6 +421,8 @@ html.locked, html.locked body { overflow: hidden; }
 .info-poster { display: block; width: 100%; max-width: 360px; aspect-ratio: 1; object-fit: cover; border-radius: 20px; margin: .5rem auto 1.5rem; }
 .photo { border-radius: 28px; background: #cfe3ea center / cover no-repeat; aspect-ratio: 4 / 5; margin-top: 2.5rem; box-shadow: 0 30px 70px -40px rgba(7,30,34,.5); }
 .photo--wide { aspect-ratio: 16 / 10; margin: 0 0 2rem; }
+.photo--vid { position: relative; overflow: hidden; background: #072a33; }
+.photo--vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 820px) { .faq-left .photo { aspect-ratio: 16 / 9; } }
 .chk { display: flex !important; gap: .7rem; align-items: flex-start; font-family: var(--sans) !important; font-size: .92rem !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text-2) !important; cursor: pointer; }
 .chk input { width: 18px !important; height: 18px; margin-top: .15rem; accent-color: var(--accent); flex: none; }
@@ -455,12 +473,16 @@ html.locked, html.locked body { overflow: hidden; }
 
 /* ───────── CIERRE ───────── */
 .cierre {
-  min-height: 90vh; display: grid; place-items: center; text-align: center; color: #0a3a40; padding: 6rem var(--x) 14vh;
-  background: linear-gradient(rgba(255,255,255,.05), rgba(255,255,255,.05)), url("./sky.webp") center bottom / cover no-repeat, #7ecfe5;
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 90vh; display: grid; place-items: center; text-align: center; color: #f3fffc; padding: 6rem var(--x) 14vh;
+  background: #03181f;
 }
+.cierre-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.cierre::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(3,24,31,.7), rgba(3,24,31,.35)); }
 .cierre .big { font-size: clamp(3.5rem, 11vw, 9.5rem); letter-spacing: -0.035em; }
-.cierre .big em { color: #0d5a60; display: block; }
-.cierre .btn { margin-top: 2.5rem; background: #0a3a40; color: #fff; }
+.cierre .big em { color: #d1fcf3; display: block; }
+.cierre .btn { margin-top: 2.5rem; background: #d1fcf3; color: #043b49; }
 
 /* ───────── FOOTER ───────── */
 .footer { background: var(--night); color: rgba(168,237,234,.55); padding: 2.5rem var(--x); }
@@ -743,6 +765,8 @@ html.locked, html.locked body { overflow: hidden; }
 
 <!-- EL DÍA -->
 <section class="dia pad">
+  <div class="dia-panel">
+  <video class="dia-bg" data-bg muted loop playsinline preload="none" poster="./video/aurora.jpg" src="./video/aurora.mp4" aria-hidden="true" tabindex="-1"></video>
   <div class="wrap">
     <h2 class="big reveal">Tu noche se decide <em>durante el día.</em></h2>
     <div style="position:relative; margin-top:clamp(3.5rem,7vw,6rem)">
@@ -756,6 +780,7 @@ html.locked, html.locked body { overflow: hidden; }
       <li class="reveal" tabindex="0"><span class="t">21:00</span><span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 3l18 18"/></svg></span><span class="l">Pantallas off</span><span class="tip" role="tooltip">La luz azul frena la melatonina y retrasa el sueño.</span></li>
     </ol>
     </div>
+  </div>
   </div>
 </section>
 
@@ -802,7 +827,7 @@ html.locked, html.locked body { overflow: hidden; }
   <div class="wrap faq-wrap">
     <div class="faq-left">
       <h2 class="big reveal">Dudas <em>rápidas.</em></h2>
-      <div class="photo reveal" style="background-image: url('https://images.unsplash.com/photo-1593030019566-d681b01e877f?auto=format&fit=crop&w=1800&q=75')" role="img" aria-label="Cama con sábanas blancas junto a una ventana"></div>
+      <div class="photo photo--vid reveal" role="img" aria-label="Cielo estrellado sobre un lago, vídeo en bucle"><video data-bg muted loop playsinline preload="none" poster="./video/noche.jpg" src="./video/noche.mp4" aria-hidden="true" tabindex="-1"></video></div>
     </div>
     <div class="faq reveal">
       <details><summary>¿Cómo pago?</summary><p>Transferencia, tarjeta o en la sede. Tu plaza queda bloqueada 48 horas.</p></details>
@@ -815,6 +840,7 @@ html.locked, html.locked body { overflow: hidden; }
 
 <!-- CIERRE -->
 <section class="cierre">
+  <video class="cierre-bg" data-bg muted loop playsinline preload="none" poster="./video/yoga.jpg" src="./video/yoga.mp4" aria-hidden="true" tabindex="-1"></video>
   <div>
     <h2 class="big">Duerme <em>mejor.</em></h2>
     <a href="#eventos" class="btn">Reservar plaza</a>
