@@ -9,7 +9,7 @@
 <meta name="description" content="Loak — talleres y retiros para dormir mejor. Reserva tu plaza.">
 <title>LOAK Sleep Wellness</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300;1,9..144,400&family=Jost:wght@200;300;400;500&family=Space+Mono:wght@400&display=swap">
-<script>document.documentElement.classList.add("js"); if (!/^#(eventos|servicios|hoteles|contacto|privacidad|aprende|petilla)/.test(location.hash)) document.documentElement.classList.add("locked");</script>
+<script>document.documentElement.classList.add("js"); if (!/^#(eventos|servicios|hoteles|contacto|privacidad|legal|aprende|petilla)/.test(location.hash)) document.documentElement.classList.add("locked");</script>
 
 <style>
 :root {
@@ -629,6 +629,22 @@ html.locked, html.locked body { overflow: hidden; }
 .petilla-price { font-family:var(--serif); font-size:2.6rem; font-weight:300; line-height:1.1; }
 .petilla-feedback { margin-top:1rem; border:1px solid var(--rule); border-radius:12px; padding:.9rem; }
 @media(max-width:800px){.petilla-layout{grid-template-columns:1fr}.petilla-page{padding-top:10rem}}
+/* Parte legal: ventanas de aceptación y bloque informativo de protección de datos */
+#legalScrim { z-index:120; } #petillaScrim { z-index:110; }
+.legal-modal { max-width:620px; }
+.legal-modal .legal-kicker { font-family:var(--mono); font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--text-3); margin-bottom:.6rem; }
+.legal-modal ul { padding-left:1.1rem; margin:1rem 0; display:grid; gap:.55rem; color:var(--text-2); font-size:.95rem; line-height:1.55; }
+.legal-modal li b { color:var(--text); font-weight:500; }
+.legal-modal a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+.legal-modal .legal-links { font-size:.9rem; color:var(--text-2); margin-top:.5rem; }
+.legal-modal .legal-actions { display:grid; gap:.6rem; margin-top:1.4rem; }
+.btn.alt { background:transparent; color:var(--text); border:1px solid var(--rule); justify-content:center; }
+.petilla-rgpd { border:1px solid var(--rule); border-radius:12px; padding:.9rem 1rem; font-size:.85rem; line-height:1.55; color:var(--text-2); margin-top:1.2rem; }
+.petilla-rgpd b { color:var(--text); font-weight:500; }
+.petilla-rgpd a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+.legal-table { width:100%; border-collapse:collapse; margin:.8rem 0 0; font-size:.95rem; }
+.legal-table th, .legal-table td { text-align:left; vertical-align:top; padding:.6rem .8rem .6rem 0; border-bottom:1px solid var(--rule); color:var(--text-2); line-height:1.6; }
+.legal-table th { width:34%; font-weight:500; color:var(--text); }
 </style>
 </head>
 <body>
@@ -795,6 +811,8 @@ html.locked, html.locked body { overflow: hidden; }
         <div>
           <form class="ctc-form petilla-form" id="petillaForm" name="petilla-2027" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="petilla-2027">
+            <input type="hidden" name="version_legal" value="2026-12-18">
+            <input type="hidden" name="fecha_aceptacion" id="p-accepted-at" value="">
             <p class="hp" aria-hidden="true"><label>No rellenar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
             <h2>Solicita tu plaza</h2>
             <p class="petilla-price">330 €</p><p>Por persona · IVA incluido</p>
@@ -805,12 +823,17 @@ html.locked, html.locked body { overflow: hidden; }
               <div class="field"><label for="p-tel">Teléfono *</label><input id="p-tel" type="tel" name="telefono" autocomplete="tel" required maxlength="30"></div>
               <div class="field full"><label for="p-count">Número de personas *</label><select id="p-count" name="personas" required><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option><option value="6">6 personas</option><option value="7">7 personas</option><option value="8">8 personas</option></select></div>
               <div class="field full"><label for="p-source">¿Cómo nos has conocido? (opcional)</label><select id="p-source" name="origen"><option value="">Selecciona una opción</option><option>Redes sociales de LOAK</option><option>Fundación Emplea / El Bosque Neuronal</option><option>Rincón del Yoga</option><option>Bilbao Planes y Ocio</option><option>Cartel o recomendación</option><option>Otro</option></select></div>
-              <div class="field full petilla-consent"><input type="checkbox" id="p-consent" name="acepta_privacidad" value="si" required><label for="p-consent">He leído la <a href="#privacidad" target="_blank" rel="noopener">política de privacidad</a> y acepto el tratamiento de mis datos para gestionar esta solicitud. Entiendo que mi plaza está pendiente de confirmación. *</label></div>
+              <div class="field full petilla-consent"><input type="checkbox" id="p-age" name="mayor_18" value="si" required><label for="p-age">Soy mayor de 18 años. *</label></div>
+              <div class="field full petilla-consent"><input type="checkbox" id="p-terms" name="acepta_condiciones" value="si" required><label for="p-terms">He leído y acepto las <a href="#legal-retiro" target="_blank" rel="noopener">condiciones de la preinscripción</a> y el <a href="#legal" target="_blank" rel="noopener">aviso legal</a>. Entiendo que esta solicitud no es una reserva, que no implica pago y que mi plaza está pendiente de confirmación. *</label></div>
+              <div class="field full petilla-consent"><input type="checkbox" id="p-consent" name="acepta_privacidad" value="si" required><label for="p-consent">He leído la <a href="#privacidad" target="_blank" rel="noopener">política de privacidad</a> y consiento el tratamiento de mis datos para gestionar esta solicitud. *</label></div>
+            </div>
+            <div class="petilla-rgpd">
+              <b>Información básica sobre protección de datos.</b>
+              <b>Responsable:</b> Asociación Estudiantil Junior Empresa Doka (NIF G75475392). <b>Finalidad:</b> gestionar tu solicitud de plaza y contactar contigo para confirmar disponibilidad y condiciones. <b>Legitimación:</b> tu consentimiento y las medidas precontractuales que solicitas (art. 6.1.a y 6.1.b RGPD). <b>Destinatarios:</b> Netlify (alojamiento y recepción del formulario) y Google (correo electrónico), como encargados del tratamiento; si se confirma tu plaza, los proveedores de alojamiento y restauración, solo con los datos imprescindibles. <b>Derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad en <a href="mailto:loak.salud@gmail.com">loak.salud@gmail.com</a>, y reclamación ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">AEPD</a>. Más información en la <a href="#privacidad" target="_blank" rel="noopener">política de privacidad</a>.
             </div>
             <p class="petilla-note">Importe orientativo del grupo: <strong id="petillaTotal">330 €</strong>. No se realiza ningún cargo.</p>
             <button type="submit" class="btn go" id="petillaSubmit">Solicitar plaza</button>
             <p id="petillaStatus" class="petilla-feedback" role="status" aria-live="polite" hidden></p>
-            <p class="petilla-note">Responsable: Asociación Estudiantil Junior Empresa Doka. Utilizaremos estos datos únicamente para gestionar tu solicitud. Puedes ejercer tus derechos escribiendo a loak.salud@gmail.com.</p>
           </form>
           <p id="petillaClosed" class="petilla-feedback" hidden>El plazo previsto de inscripción ha terminado. Consulta disponibilidad por <a href="mailto:loak.salud@gmail.com">correo electrónico</a>.</p>
           <p class="petilla-note" style="margin-top:1rem">Si tienes problemas con el formulario, solicita tu plaza directamente por <a href="mailto:loak.salud@gmail.com?subject=Solicitud%20de%20plaza%20Petilla">correo</a> o <a href="https://wa.me/34688805061?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20retiro%20de%20Petilla" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
@@ -972,6 +995,7 @@ html.locked, html.locked body { overflow: hidden; }
           <div class="field full"><label for="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" rows="4"></textarea></div>
           <div class="field full check"><label class="chk"><input type="checkbox" id="c-ok" name="acepta_privacidad" value="si" required> He leído la <a href="#privacidad">política de privacidad</a> y acepto que tratéis mis datos para responderme.</label><span class="err">Necesitamos tu consentimiento para responderte.</span></div>
         </div>
+        <p class="petilla-note" style="font-size:.8rem;line-height:1.5">Responsable: Asociación Estudiantil Junior Empresa Doka (NIF G75475392). Finalidad: responder a tu consulta. Legitimación: tu consentimiento. Derechos: acceso, rectificación, supresión, oposición, limitación y portabilidad en loak.salud@gmail.com. Más información en la <a href="#privacidad" style="text-decoration:underline">política de privacidad</a> y el <a href="#legal" style="text-decoration:underline">aviso legal</a>.</p>
         <button type="submit" class="btn go" id="ctcGo">Enviar</button>
         <p class="form-err" id="ctcErr" hidden></p>
         <p class="ctc-ok" id="ctcOk" hidden>Recibido. Te respondemos en 24 horas.</p>
@@ -980,11 +1004,66 @@ html.locked, html.locked body { overflow: hidden; }
   </section>
 </main>
 
+<main id="v-legal" class="view" hidden>
+  <section class="legal pad">
+    <div class="wrap legal-wrap">
+      <h2 class="big">Aviso legal <em>y condiciones.</em></h2>
+      <p class="legal-date">Última actualización: 18 de diciembre de 2026</p>
+
+      <h3>1. Titular del sitio web</h3>
+      <p>En cumplimiento del artículo 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de que este sitio web, LOAK, es titularidad de:</p>
+      <!-- PENDIENTE: añadir aquí los datos de inscripción en el Registro de Asociaciones (art. 10.1.b LSSI-CE) cuando se disponga de ellos. -->
+      <table class="legal-table">
+        <tr><th>Titular</th><td>Asociación Estudiantil Junior Empresa Doka</td></tr>
+        <tr><th>NIF</th><td>G75475392</td></tr>
+        <tr><th>Domicilio</th><td>Ibarra Zelaia Zelaigunea, 2, 20560 Oñate, Guipúzcoa</td></tr>
+        <tr><th>Correo electrónico</th><td><a href="mailto:loak.salud@gmail.com">loak.salud@gmail.com</a></td></tr>
+      </table>
+
+      <h3>2. Objeto y condiciones de uso</h3>
+      <p>Este sitio ofrece información sobre los talleres, retiros y auditorías del sueño de LOAK, una escuela interactiva del descanso y formularios para contactar, reservar o solicitar plaza. Al navegar por la web aceptas este aviso legal y te comprometes a usarla de forma lícita, sin dañar su funcionamiento ni los derechos de terceros, y a facilitar datos veraces en los formularios.</p>
+
+      <h3>3. Naturaleza de los contenidos</h3>
+      <p>Los contenidos de LOAK, incluida la escuela interactiva del descanso y los retiros, tienen carácter educativo y de bienestar. <b>No constituyen un diagnóstico, un tratamiento sanitario ni sustituyen el consejo de un profesional de la salud.</b> Si tienes un problema de sueño persistente o una condición médica, consulta a tu profesional sanitario.</p>
+
+      <h3>4. Propiedad intelectual e industrial</h3>
+      <p>La marca LOAK, el diseño, los textos, las lecciones y demás contenidos propios del sitio pertenecen a su titular o se usan con la debida autorización. No se permite su reproducción, distribución o transformación sin autorización previa y por escrito, salvo para uso personal. Las fotografías de terceros se utilizan bajo sus licencias, como se indica en la <a href="#privacidad">sección de créditos</a>.</p>
+
+      <h3>5. Enlaces y servicios de terceros</h3>
+      <p>La web puede enlazar a servicios de terceros (por ejemplo WhatsApp o los sitios de entidades colaboradoras). LOAK no controla esos sitios ni responde de sus contenidos o políticas.</p>
+
+      <h3>6. Responsabilidad</h3>
+      <p>LOAK procura que la información sea exacta y esté actualizada, pero no garantiza la disponibilidad ininterrumpida del sitio ni la ausencia de errores. Las fechas, plazas, precios y programas pueden cambiar; la información vinculante será la que LOAK confirme por escrito en cada caso.</p>
+
+      <h3 id="legal-retiro">7. Condiciones de la preinscripción al retiro de Petilla de Aragón (22–24 de enero de 2027)</h3>
+      <ul>
+        <li><b>Qué es la preinscripción.</b> El formulario es una solicitud de plaza no vinculante. No es una reserva, no genera obligación de pago ni crea por sí misma un contrato entre las partes.</li>
+        <li><b>Sin cobros automáticos.</b> El formulario no realiza ningún cargo ni solicita datos de pago. Cualquier pago se comunicará por escrito, de forma separada.</li>
+        <li><b>Confirmación de plaza.</b> El aforo es de 8 plazas. Las solicitudes se atienden según disponibilidad. La plaza solo estará confirmada cuando LOAK te lo comunique expresamente por correo electrónico o teléfono y, en su caso, se haya abonado el importe indicado.</li>
+        <li><b>Plazo.</b> Las solicitudes se admiten hasta el 10 de enero de 2027, o hasta completar el aforo si fuera antes.</li>
+        <li><b>Precio.</b> 330 € por persona, IVA incluido. Incluye dos noches de alojamiento en habitación doble compartida, pensión completa (seis servicios de restauración, desde la cena del viernes hasta la comida del domingo), yoga, dinámicas educativas de LOAK y el programa de visitas previsto. No incluye el desplazamiento hasta Petilla de Aragón ni extras no mencionados.</li>
+        <li><b>Pago y cancelación.</b> LOAK comunicará por escrito la forma y el plazo de pago, así como las condiciones de cancelación y devolución, antes de confirmar tu plaza. Solo se confirmará la plaza si las aceptas. Si LOAK cancelase el retiro, devolverá íntegramente las cantidades abonadas.</li>
+        <li><b>Programa.</b> El programa es orientativo. Las actividades adicionales (senderismo, observación de estrellas) dependen de la disponibilidad y la meteorología. LOAK podrá ajustar horarios o actividades por causas justificadas, manteniendo el carácter de la experiencia.</li>
+        <li><b>Participación y salud.</b> La participación es voluntaria y bajo la propia responsabilidad de cada persona. El retiro es una experiencia educativa y de bienestar, no un tratamiento sanitario. Antes del evento, comunica directamente al equipo cualquier circunstancia relevante para actividades físicas suaves (yoga, paseos), sin enviarla a través del formulario.</li>
+        <li><b>Edad.</b> Solo pueden solicitar plaza personas mayores de 18 años.</li>
+        <li><b>Solicitudes para varias personas.</b> Quien rellena el formulario declara actuar con conocimiento de las demás personas indicadas. LOAK pedirá después sus datos individuales.</li>
+        <li><b>Protección de datos.</b> Los datos del formulario se tratan según la <a href="#privacidad">política de privacidad</a>. Al enviarlo se guarda la fecha de aceptación y la versión de estos textos.</li>
+      </ul>
+
+      <h3>8. Legislación aplicable</h3>
+      <p>Este aviso legal se rige por la legislación española. Si eres consumidor, te amparan las normas imperativas de protección de consumidores que te sean aplicables, y los conflictos se someterán a los juzgados y tribunales que correspondan conforme a la ley.</p>
+
+      <p style="margin-top:2rem"><a href="#privacidad">Política de privacidad y cookies →</a></p>
+      <p style="margin-top:1.5rem"><button type="button" class="btn go" data-legal-accept>Acepto y vuelvo al inicio</button></p>
+    </div>
+  </section>
+</main>
+
 <main id="v-privacidad" class="view" hidden>
   <section class="legal pad">
     <div class="wrap legal-wrap">
       <h2 class="big">Privacidad <em>y cookies.</em></h2>
-      <p class="legal-date">Última actualización: 27 de octubre de 2026</p>
+      <p class="legal-date">Última actualización: 18 de diciembre de 2026</p>
 
       <h3>1. Quién es responsable de tus datos</h3>
       <p><b>Responsable:</b> Asociación Estudiantil Junior Empresa Doka · <b>NIF:</b> G75475392 · <b>Domicilio:</b> Ibarra Zelaia Zelaigunea, 2, 20560 Oñate, Guipúzcoa · <b>Email:</b> <a href="mailto:loak.salud@gmail.com">loak.salud@gmail.com</a></p>
@@ -992,23 +1071,26 @@ html.locked, html.locked body { overflow: hidden; }
       <h3>2. Qué datos recogemos</h3>
       <ul>
         <li><b>Formulario de contacto:</b> nombre, email, el servicio que te interesa y tu mensaje.</li>
-        <li><b>Preinscripción al retiro:</b> nombre y apellidos, email, teléfono, número de personas y, opcionalmente, cómo nos has conocido. Se utilizan para gestionar la solicitud y confirmar disponibilidad; no solicitamos datos de salud ni de pago.</li>
+        <li><b>Preinscripción al retiro:</b> nombre y apellidos, email, teléfono, número de personas y, opcionalmente, cómo nos has conocido. Se utilizan para gestionar la solicitud y confirmar disponibilidad; no solicitamos datos de salud ni de pago. También guardamos la fecha de aceptación y la versión de las condiciones aceptadas, para poder acreditar tu consentimiento.</li>
+        <li><b>Reserva o inscripción en talleres:</b> nombre, email, teléfono, número de personas, forma de pago elegida y las notas que añadas.</li>
         <li><b>WhatsApp:</b> si pulsas «Reservar» o el botón de WhatsApp, se abre la aplicación de WhatsApp (Meta). Lo que nos escribas allí también lo trata WhatsApp según su propia política.</li>
       </ul>
 
       <h3>3. Para qué los usamos</h3>
-      <p>Para responder a tus consultas y gestionar tu reserva o inscripción en nuestros talleres, retiros y auditorías. No los usamos para enviarte publicidad sin tu permiso.</p>
+      <p>Para responder a tus consultas y gestionar tu reserva o inscripción en nuestros talleres, retiros y auditorías. No los usamos para enviarte publicidad ni boletines sin tu permiso expreso, ni tomamos decisiones automatizadas ni elaboramos perfiles con ellos.</p>
 
       <h3>4. Base legal</h3>
-      <p>Tu consentimiento al enviarnos el formulario o escribirnos, y la aplicación de medidas precontractuales cuando pides una reserva (art. 6.1.a y 6.1.b del RGPD).</p>
+      <p>Tu consentimiento al enviarnos el formulario o escribirnos, y la aplicación de medidas precontractuales cuando pides una reserva o una plaza (art. 6.1.a y 6.1.b del RGPD). Puedes retirar tu consentimiento en cualquier momento, sin que ello afecte a la licitud del tratamiento anterior. Si no nos facilitas los datos marcados como obligatorios, no podremos gestionar tu solicitud. Los formularios están dirigidos a personas mayores de 18 años.</p>
 
       <h3>5. Cuánto tiempo los guardamos</h3>
-      <p>Mientras sea necesario para atender tu consulta o reserva y, después, durante los plazos que exija la ley.</p>
+      <p>Mientras sea necesario para atender tu consulta, reserva o solicitud de plaza. Después los mantendremos bloqueados, solo a disposición de las autoridades competentes, durante los plazos de prescripción de las posibles responsabilidades legales, y luego los eliminaremos. Las solicitudes de plaza no confirmadas para el retiro de Petilla se eliminarán una vez cerrado el proceso de inscripción.</p>
 
       <h3>6. Con quién se comparten</h3>
-      <p>No cedemos tus datos a terceros salvo obligación legal. Usamos estos proveedores, que pueden tratar datos fuera del Espacio Económico Europeo con las garantías que exige el RGPD:</p>
+      <p>No vendemos ni cedemos tus datos a terceros salvo obligación legal. Usamos estos proveedores, que pueden tratar datos fuera del Espacio Económico Europeo con las garantías que exige el RGPD (cláusulas contractuales tipo o marco de privacidad de datos UE-EE. UU.):</p>
       <ul>
-        <li><b>Netlify</b>: alojamiento de la web y recepción de los formularios de contacto y preinscripción.</li>
+        <li><b>Netlify</b>: alojamiento de la web y recepción de los formularios de contacto, reserva y preinscripción.</li>
+        <li><b>Google (Gmail)</b>: recepción de los avisos de nuevas solicitudes en nuestro correo electrónico.</li>
+        <li><b>Proveedores del retiro</b> (alojamiento y restauración): solo si se confirma tu plaza, y únicamente con los datos imprescindibles para prestarte el servicio.</li>
         <li><b>WhatsApp (Meta)</b>: mensajería, solo si decides escribirnos por ahí.</li>
         <li><b>Google Fonts</b> y <b>Unsplash</b>: tipografías e imágenes. Al cargarlas, tu navegador les envía tu dirección IP.</li>
       </ul>
@@ -1017,10 +1099,13 @@ html.locked, html.locked body { overflow: hidden; }
       <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos, y retirar tu consentimiento cuando quieras, escribiendo a <a href="mailto:loak.salud@gmail.com">loak.salud@gmail.com</a>. Si crees que no los hemos tratado bien, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
 
       <h3 id="cookies">8. Cookies y almacenamiento local</h3>
-      <p>No utilizamos cookies de análisis ni de publicidad. El apartado «Aprende a dormir» guarda en tu navegador las lecciones, respuestas comprobadas, puntos, días de práctica, lecturas, ideas guardadas y hábitos que elijas, mediante almacenamiento local. Estos datos no se envían a LOAK ni se sincronizan entre dispositivos. Puedes borrarlos desde «Sobre el contenido y tu privacidad» dentro del apartado, o al borrar los datos del navegador.</p>
+      <p>No utilizamos cookies de análisis, de publicidad ni de seguimiento. Para recordar que has leído y aceptado el aviso legal y la política de privacidad, y para que no se te vuelva a mostrar la ventana de aceptación, guardamos un dato en el almacenamiento local de tu navegador (clave «loak-legal»). Es un almacenamiento estrictamente necesario, que no se envía a LOAK. El apartado «Aprende a dormir» guarda en tu navegador las lecciones, respuestas comprobadas, puntos, días de práctica, lecturas, ideas guardadas y hábitos que elijas, mediante almacenamiento local. Estos datos no se envían a LOAK ni se sincronizan entre dispositivos. Puedes borrarlos desde «Sobre el contenido y tu privacidad» dentro del apartado, o al borrar los datos del navegador.</p>
 
       <h3>9. Créditos de las imágenes</h3>
       <p>Fotografías de <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>, bajo licencia Unsplash: <a href="https://unsplash.com/photos/milky-way-over-mountain-landscape-at-night-L95xDkSSuWw" target="_blank" rel="noopener">Nathan Anderson</a>, <a href="https://unsplash.com/photos/white-bed-linen-near-window-Uxtsu5i_msE" target="_blank" rel="noopener">Sarah Brown</a> y <a href="https://unsplash.com/photos/sunrise-over-a-misty-forest-and-field-dVjhUni3PXA" target="_blank" rel="noopener">Lutz Stallknecht</a>.</p>
+
+      <p style="margin-top:2rem"><a href="#legal">Aviso legal y condiciones →</a></p>
+      <p style="margin-top:1.5rem"><button type="button" class="btn go" data-legal-accept>Acepto y vuelvo al inicio</button></p>
     </div>
   </section>
 </main>
@@ -1029,10 +1114,49 @@ html.locked, html.locked body { overflow: hidden; }
   <div class="wrap">
     <span class="brand">Loak</span>
     <a href="mailto:loak.salud@gmail.com">loak.salud@gmail.com</a>
+    <a href="#legal">Aviso legal</a>
     <a href="#privacidad">Privacidad y cookies</a>
     <small>© 2026 Loak</small>
   </div>
 </footer>
+
+<!-- ACEPTACIÓN LEGAL (primera visita) -->
+<div class="scrim" id="legalScrim" role="dialog" aria-modal="true" aria-labelledby="legalTitle" aria-describedby="legalDesc">
+  <div class="modal legal-modal">
+    <p class="legal-kicker">LOAK · Información legal</p>
+    <h2 id="legalTitle">Antes de continuar</h2>
+    <p id="legalDesc" style="margin-top:.8rem;color:var(--text-2)">Para usar esta web y sus formularios, necesitamos que conozcas y aceptes lo siguiente:</p>
+    <ul>
+      <li><b>Aviso legal.</b> LOAK es titularidad de la Asociación Estudiantil Junior Empresa Doka. Sus contenidos son educativos y de bienestar, no un tratamiento sanitario.</li>
+      <li><b>Privacidad.</b> Solo tratamos los datos que nos envías en los formularios, para gestionar tu consulta, reserva o solicitud de plaza. Puedes ejercer tus derechos en loak.salud@gmail.com.</li>
+      <li><b>Cookies.</b> No usamos cookies de análisis ni de publicidad. Solo guardamos en tu navegador tu progreso en la escuela del descanso y esta aceptación.</li>
+      <li><b>Retiro de Petilla.</b> La preinscripción no es una reserva ni implica ningún pago; la plaza queda pendiente de confirmación.</li>
+    </ul>
+    <p class="legal-links">Léelos completos: <a href="#legal">aviso legal y condiciones</a> · <a href="#privacidad">privacidad y cookies</a>.</p>
+    <div class="legal-actions">
+      <button type="button" class="btn go" id="legalAccept">Acepto y continúo</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMACIÓN DE SOLICITUD (retiro Petilla) -->
+<div class="scrim" id="petillaScrim" role="dialog" aria-modal="true" aria-labelledby="petillaConfirmTitle">
+  <div class="modal legal-modal">
+    <button class="x" id="petillaConfirmClose" aria-label="Cerrar">✕</button>
+    <p class="legal-kicker">Retiro Petilla · 22–24 enero 2027</p>
+    <h2 id="petillaConfirmTitle">Confirma tu solicitud</h2>
+    <ul>
+      <li><b>Es una preinscripción.</b> No es una reserva ni genera ningún cobro. Tu plaza solo estará confirmada cuando te lo comuniquemos por escrito.</li>
+      <li><b>Precio orientativo:</b> 330 € por persona, IVA incluido (<span id="petillaConfirmTotal">330 €</span> en total). Las condiciones de pago y cancelación te las enviaremos antes de confirmar.</li>
+      <li><b>Tus datos</b> se tratarán según la política de privacidad, solo para gestionar esta solicitud, y puedes retirar tu consentimiento cuando quieras.</li>
+      <li>Declaras ser <b>mayor de 18 años</b> y haber leído el <a href="#legal-retiro" target="_blank" rel="noopener">aviso legal y las condiciones</a> y la <a href="#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</li>
+    </ul>
+    <div class="legal-actions">
+      <button type="button" class="btn go" id="petillaConfirmAccept">Acepto y envío mi solicitud</button>
+      <button type="button" class="btn alt" id="petillaConfirmCancel">Volver y revisar</button>
+    </div>
+  </div>
+</div>
 
 <!-- INFO -->
 <div class="scrim" id="infoScrim" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
@@ -1077,7 +1201,9 @@ html.locked, html.locked body { overflow: hidden; }
             <select id="f-pay" name="pago"><option value="transferencia">Transferencia</option><option value="tarjeta">Tarjeta (enlace)</option><option value="sede">En la sede</option></select>
           </div>
           <div class="field full"><label for="f-notes">Notas (opcional)</label><textarea id="f-notes" name="notas"></textarea></div>
+          <div class="field full check"><label class="chk"><input type="checkbox" id="f-ok" name="acepta_privacidad" value="si" required> He leído la <a href="#privacidad" target="_blank" rel="noopener">política de privacidad</a> y el <a href="#legal" target="_blank" rel="noopener">aviso legal</a>, y acepto que tratéis mis datos para gestionar mi reserva o inscripción.</label><span class="err">Necesitamos tu consentimiento para gestionar tu reserva.</span></div>
         </div>
+        <p class="seg-note" style="font-size:.78rem;line-height:1.5;margin-top:.8rem">Responsable: Asociación Estudiantil Junior Empresa Doka (NIF G75475392). Finalidad: gestionar tu reserva o inscripción. Legitimación: consentimiento y medidas precontractuales. Derechos en loak.salud@gmail.com.</p>
         <div class="total only-reserva"><span>Total</span><b id="mTotal">—</b></div>
         <button type="submit" class="btn go" id="mGo">Confirmar reserva</button>
         <p class="form-err" id="mErr" hidden></p>
@@ -1247,6 +1373,7 @@ form.addEventListener("submit", async e => {
   if (!name.value.trim()) { name.parentElement.classList.add("bad"); ok = false; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.parentElement.classList.add("bad"); ok = false; }
   if (phone.value.trim().length < 6) { phone.parentElement.classList.add("bad"); ok = false; }
+  const bookOk = document.getElementById("f-ok"); bookOk.closest(".field").classList.toggle("bad", !bookOk.checked); if (!bookOk.checked) ok = false;
   if (!ok) return;
 
   const code = "LOAK-" + Math.random().toString(36).slice(2, 8).toUpperCase();
@@ -1398,9 +1525,10 @@ document.getElementById("waNum").textContent = "+34 688 72 31 93";
 document.getElementById("waContact").href = waLink("Hola, quiero información sobre LOAK.");
 
 /* ── Pestañas ── */
-const VIEWS = ["inicio", "eventos", "servicios", "hoteles", "contacto", "privacidad", "aprende", "petilla"];
+const VIEWS = ["inicio", "eventos", "servicios", "hoteles", "contacto", "privacidad", "legal", "aprende", "petilla"];
 function route() {
-  const h = location.hash.slice(1);
+  const raw = location.hash.slice(1);
+  const h = raw === "legal-retiro" ? "legal" : raw;
   current = VIEWS.includes(h) ? h : "inicio";
   if (current !== "inicio") unlock();
   VIEWS.forEach(n => { document.getElementById("v-" + n).hidden = n !== current; });
@@ -1408,6 +1536,8 @@ function route() {
   window.scrollTo({ top: 0, behavior: "instant" });
   update();
   if (current === "inicio") { syncDots(); restart(); }
+  if (raw === "legal-retiro") document.getElementById("legal-retiro").scrollIntoView();
+  legalGate();
 }
 window.addEventListener("hashchange", route);
 
@@ -1452,15 +1582,35 @@ function petillaCheckDeadline() {
 petillaCount.addEventListener("change", () => {
   document.getElementById("petillaTotal").textContent = (330 * Number(petillaCount.value)).toLocaleString("es-ES") + " €";
 });
-petillaForm.addEventListener("submit", async e => {
+const petillaScrim = document.getElementById("petillaScrim");
+function openPetillaConfirm() {
+  document.getElementById("petillaConfirmTotal").textContent = (330 * Number(petillaCount.value)).toLocaleString("es-ES") + " €";
+  petillaScrim.classList.add("open"); document.body.style.overflow = "hidden";
+  setTimeout(() => document.getElementById("petillaConfirmAccept").focus(), 60);
+}
+function closePetillaConfirm() {
+  petillaScrim.classList.remove("open"); document.body.style.overflow = "";
+}
+petillaForm.addEventListener("submit", e => {
   e.preventDefault();
   if (petillaCheckDeadline() || !petillaForm.reportValidity()) return;
-  petillaStatus.hidden = false;
   // Netlify removes this attribute when it detects the static form at build time.
   if (petillaForm.hasAttribute("data-netlify")) {
+    petillaStatus.hidden = false;
     petillaStatus.textContent = "El formulario no está disponible en este despliegue. Solicita tu plaza por correo o WhatsApp.";
     return;
   }
+  openPetillaConfirm();
+});
+document.getElementById("petillaConfirmCancel").addEventListener("click", closePetillaConfirm);
+document.getElementById("petillaConfirmClose").addEventListener("click", closePetillaConfirm);
+petillaScrim.addEventListener("click", e => { if (e.target === petillaScrim) closePetillaConfirm(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && petillaScrim.classList.contains("open")) closePetillaConfirm(); });
+document.getElementById("petillaConfirmAccept").addEventListener("click", () => { closePetillaConfirm(); sendPetilla(); });
+async function sendPetilla() {
+  if (petillaCheckDeadline()) return;
+  document.getElementById("p-accepted-at").value = new Date().toISOString();
+  petillaStatus.hidden = false;
   petillaButton.disabled = true;
   petillaStatus.textContent = "Enviando solicitud…";
   try {
@@ -1474,8 +1624,40 @@ petillaForm.addEventListener("submit", async e => {
     petillaStatus.textContent = "No hemos podido confirmar el envío. Inténtalo de nuevo o escríbenos a loak.salud@gmail.com.";
     petillaButton.disabled = false;
   }
-});
+}
 petillaCheckDeadline();
+
+/* ── Aceptación legal (aviso legal, privacidad y cookies) ── */
+const LEGAL_KEY = "loak-legal", LEGAL_VERSION = "2026-12-18";
+let legalAcceptedMem = false;
+const legalScrim = document.getElementById("legalScrim");
+function legalAccepted() {
+  if (legalAcceptedMem) return true;
+  try { return localStorage.getItem(LEGAL_KEY) === LEGAL_VERSION; } catch (e) { return false; }
+}
+function legalGate() {
+  const reading = current === "legal" || current === "privacidad";
+  const show = !legalAccepted() && !reading;
+  const wasOpen = legalScrim.classList.contains("open");
+  legalScrim.classList.toggle("open", show);
+  if (show && !wasOpen) { document.body.style.overflow = "hidden"; setTimeout(() => document.getElementById("legalAccept").focus(), 60); }
+  if (!show && wasOpen) document.body.style.overflow = "";
+}
+function acceptLegal() {
+  legalAcceptedMem = true;
+  try { localStorage.setItem(LEGAL_KEY, LEGAL_VERSION); } catch (e) {}
+  legalGate();
+}
+document.getElementById("legalAccept").addEventListener("click", acceptLegal);
+document.querySelectorAll("[data-legal-accept]").forEach(b => b.addEventListener("click", () => { acceptLegal(); location.hash = ""; }));
+/* Mantiene el foco dentro de las ventanas de aceptación mientras están abiertas. */
+[legalScrim, petillaScrim].forEach(scrim => scrim.addEventListener("keydown", e => {
+  if (e.key !== "Tab") return;
+  const f = [...scrim.querySelectorAll("a[href], button:not([disabled])")];
+  if (!f.length) return;
+  if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+  else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+}));
 
 render(); renderList(); route(); restart();
 </script>
