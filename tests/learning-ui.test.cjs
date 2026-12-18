@@ -15,7 +15,7 @@ function boot({saved, blocked = false, hash = '#aprende'} = {}) {
   w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = () => {}; w.HTMLElement.prototype.scrollTo = () => {};
   if (saved !== undefined) w.localStorage.setItem(M.KEY, typeof saved === 'string' ? saved : JSON.stringify(saved));
   if (blocked) Object.defineProperty(w, 'localStorage', {get() {throw new w.DOMException('Storage blocked', 'SecurityError');}});
-  for (const script of w.document.querySelectorAll('script:not([src])')) w.eval(script.textContent);
+  for (const script of w.document.querySelectorAll('script:not([src]):not([type="application/ld+json"])')) w.eval(script.textContent);
   w.eval(read('aprende-theory.js')); w.eval(read('aprende-model.js')); w.eval(read('aprende.js'));
   const $ = selector => w.document.querySelector(selector);
   const click = selector => {const target = $(selector); assert.ok(target, `Missing control: ${selector}`); assert.equal(target.disabled, false, `Disabled control: ${selector}`); target.click();};
