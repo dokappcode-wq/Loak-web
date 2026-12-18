@@ -606,29 +606,79 @@ html.locked, html.locked body { overflow: hidden; }
 <script src="./aprende-model.js" defer></script>
 <script src="./aprende.js" defer></script>
 <style>
-.petilla-banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem; padding:clamp(1.5rem,4vw,3rem); margin:1.5rem 0 2.5rem; border-radius:24px; background:#043b49; color:#fff; }
+.petilla-banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.5rem; padding:clamp(1.5rem,4vw,3rem); margin:1.5rem 0 2.5rem; border-radius:28px; background:linear-gradient(120deg,#043b49,#075965); color:#fff; }
 .petilla-banner h3 { font-family:var(--serif); font-size:clamp(1.7rem,4vw,2.7rem); font-weight:300; line-height:1.15; margin:.4rem 0; }
 .petilla-banner p { color:#d1fcf3; }
 .petilla-banner .btn { background:#d1fcf3; color:#043b49; }
-.petilla-kicker { font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; }
-.petilla-page { padding-top:clamp(9rem,15vw,12rem); }
-.petilla-head { max-width:860px; margin-bottom:2.5rem; }
-.petilla-head p { margin-top:1rem; max-width:720px; }
-.petilla-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.5rem,5vw,4rem); align-items:start; }
-.petilla-facts { display:flex; flex-wrap:wrap; gap:.65rem; margin:1.5rem 0; }
-.petilla-facts span { border:1px solid var(--rule); border-radius:999px; padding:.45rem .9rem; }
-.petilla-details h2,.petilla-form h2 { font-family:var(--serif); font-weight:300; font-size:2rem; line-height:1.2; margin-bottom:.75rem; }
-.petilla-details h3 { font-weight:500; margin:1.2rem 0 .25rem; }
-.petilla-details ul { padding-left:1.2rem; margin:.6rem 0 1.4rem; }
+.petilla-kicker { font-family:var(--mono); font-size:.69rem; letter-spacing:.14em; text-transform:uppercase; }
+#v-petilla { color-scheme:light; --pet-ink:#073c46; --pet-secondary:#355b5f; --pet-mint:#d1fcf3; --pet-paper:#f5fbf8; --pet-line:#cfe5df; background:#f5fbf8; color:var(--pet-ink); }
+.petilla-page { padding:clamp(7.5rem,12vw,10rem) 0 5rem; }
+.petilla-page > .wrap { max-width:1370px; }
+.petilla-hero { position:relative; isolation:isolate; display:grid; grid-template-columns:1.15fr .85fr; min-height:420px; overflow:hidden; border-radius:32px; background:#043b49; color:#fff; box-shadow:0 20px 55px #043b4918; }
+.petilla-hero-copy { position:relative; z-index:2; padding:clamp(1.7rem,4.8vw,4rem); align-self:center; }
+.petilla-hero .petilla-kicker { color:#a0e9df; }
+.petilla-hero h1 { font-family:var(--serif); font-size:clamp(2.6rem,5.6vw,5.3rem); font-weight:300; letter-spacing:-.04em; line-height:1.01; margin:1rem 0; }
+.petilla-hero h1 em { color:#a4f0e2; }
+.petilla-hero-copy > p:not(.petilla-kicker) { max-width:44ch; color:#e4f6f2; font-size:1.08rem; line-height:1.55; }
+.petilla-hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:1.8rem; }
+.petilla-hero .btn { background:#c7f7e9; color:#043b49; font-weight:500; letter-spacing:.07em; }
+.petilla-hero-price { color:#fff; font-size:1.05rem; }
+.petilla-hero-price strong { font-size:1.6rem; font-weight:500; }
+.petilla-landscape { min-height:100%; width:100%; align-self:stretch; position:relative; background:radial-gradient(ellipse at 75% 22%,#5b9295 0%,#1d646c 30%,#043b49 75%); overflow:hidden; }
+.petilla-landscape svg { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; }
+.petilla-landscape .petilla-art-label { position:absolute; bottom:1.3rem; right:1.5rem; left:1.5rem; color:#e2fff7; font-size:.69rem; text-align:right; letter-spacing:.08em; }
+.petilla-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; border:1px solid var(--pet-line); background:var(--pet-line); border-radius:20px; overflow:hidden; margin:1.1rem 0 3rem; }
+.petilla-facts div { padding:1.25rem 1rem; background:#fff; text-align:center; }
+.petilla-facts strong { display:block; font-family:var(--serif); font-size:clamp(1.3rem,2.8vw,2.2rem); font-weight:400; line-height:1.15; }
+.petilla-facts span { display:block; font-size:.86rem; color:var(--pet-secondary); margin-top:.3rem; }
+.petilla-layout { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3.8rem); align-items:start; }
+.petilla-details h2,.petilla-form h2 { font-family:var(--serif); font-weight:400; font-size:clamp(1.8rem,3.5vw,2.7rem); line-height:1.1; margin:0 0 1.2rem; letter-spacing:-.02em; }
+.petilla-experience-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin-bottom:2.5rem; }
+.petilla-exp { padding:1.15rem; min-height:150px; border-radius:18px; background:#e2f5ee; border:1px solid #d6ede5; }
+.petilla-exp:nth-child(2) { background:#f5ebd9; border-color:#eedec5; }
+.petilla-exp:nth-child(3) { background:#d8f1ef; border-color:#cce8e4; }
+.petilla-exp:nth-child(4) { background:#edf0e3; border-color:#e1e6d3; }
+.petilla-exp svg { display:block; width:30px; height:30px; margin-bottom:.65rem; stroke:#075965; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.petilla-exp h3,.petilla-day h3 { font-weight:500; font-size:1.05rem; margin-bottom:.25rem; }
+.petilla-exp p,.petilla-day p { font-size:.93rem; color:var(--pet-secondary); line-height:1.55; }
+.petilla-timeline { display:grid; gap:.7rem; }
+.petilla-day { display:grid; grid-template-columns:76px 1fr; gap:1.1rem; padding:1rem 1.15rem 1rem .85rem; border-radius:18px; background:#fff; border:1px solid var(--pet-line); align-items:center; }
+.petilla-day-date { text-align:center; border-radius:12px; background:#075965; color:#fff; padding:.7rem .2rem; line-height:1.05; }
+.petilla-day:nth-child(2) .petilla-day-date { background:#137e83; }
+.petilla-day:nth-child(3) .petilla-day-date { background:#bfece0; color:#073c46; }
+.petilla-day-date span { display:block; font-family:var(--mono); font-size:.65rem; letter-spacing:.1em; }
+.petilla-day-date b { display:block; font-family:var(--serif); font-size:2.1rem; font-weight:400; margin:.2rem 0; }
+.petilla-note { font-size:.88rem; color:var(--pet-secondary); line-height:1.55; margin-top:.85rem; }
+.petilla-includes { margin:2.5rem 0 0; padding:clamp(1.2rem,3vw,2rem); border-radius:22px; background:#e4f4ed; }
+.petilla-includes h2 { margin-bottom:.8rem; }
+.petilla-includes ul { padding:0; list-style:none; margin:0; display:grid; gap:.8rem; }
+.petilla-includes li { display:flex; align-items:flex-start; gap:.65rem; }
+.petilla-includes li::before { content:"✓"; flex:none; width:1.45rem; height:1.45rem; text-align:center; line-height:1.45rem; background:#bfece0; border-radius:50%; font-weight:500; color:#075965; }
+.petilla-contact { margin-top:1.5rem; font-size:.95rem; }
+.petilla-contact a,.petilla-form a,.petilla-fallback a { text-decoration:underline; text-underline-offset:3px; }
+.petilla-form-column { min-width:0; scroll-margin-top:135px; }
+.petilla-form { background:#fff; border:1px solid var(--pet-line); border-radius:26px; padding:clamp(1.3rem,3vw,2.4rem); color:var(--pet-ink); box-shadow:0 12px 40px #043b4910; }
+.petilla-form h2 { margin-bottom:.6rem; }
+.petilla-form .petilla-kicker { display:block; color:#075965; margin-bottom:.65rem; }
+.petilla-price { font-family:var(--serif); font-size:3.3rem; font-weight:400; letter-spacing:-.05em; line-height:1.05; color:#075965; }
 .petilla-form .fgrid { margin-top:1.5rem; }
-.petilla-form .petilla-consent { display:flex; align-items:flex-start; gap:.65rem; font-size:.93rem; }
-.petilla-form .petilla-consent input { flex:none; width:1.15rem; height:1.15rem; margin:.25rem 0 0; }
-.petilla-form .petilla-consent label { font:inherit; letter-spacing:normal; text-transform:none; color:var(--text); }
-.petilla-form a,.petilla-details a { text-decoration:underline; text-underline-offset:3px; }
-.petilla-form .petilla-note { font-size:.9rem; color:var(--text-2); margin-top:.85rem; }
-.petilla-price { font-family:var(--serif); font-size:2.6rem; font-weight:300; line-height:1.1; }
-.petilla-feedback { margin-top:1rem; border:1px solid var(--rule); border-radius:12px; padding:.9rem; }
-@media(max-width:800px){.petilla-layout{grid-template-columns:1fr}.petilla-page{padding-top:10rem}}
+.petilla-form .field > label { color:#28565a; font-family:var(--sans); font-weight:500; font-size:.88rem; letter-spacing:0; text-transform:none; margin-bottom:.4rem; }
+.petilla-form .field input:not([type=checkbox]),.petilla-form .field select { box-sizing:border-box; width:100%; border:1px solid #c9ded8; border-radius:10px; padding:.75rem .8rem; background:#f8fcfa; color:#073c46; min-height:46px; }
+.petilla-form .field input:focus,.petilla-form .field select:focus { outline:2px solid #159da2; outline-offset:2px; }
+.petilla-form .petilla-consent { display:flex; align-items:flex-start; gap:.65rem; font-size:.9rem; }
+.petilla-form .petilla-consent input { flex:none; accent-color:#075965; width:1.15rem; height:1.15rem; margin:.25rem 0 0; }
+.petilla-form .petilla-consent label { font:inherit; letter-spacing:normal; text-transform:none; color:var(--pet-ink); }
+.petilla-total { display:flex; justify-content:space-between; align-items:center; gap:1rem; background:#e5f7f0; border-radius:12px; padding:.9rem 1rem; margin-top:1.1rem; }
+.petilla-total span { font-size:.88rem; }
+.petilla-total strong { font-family:var(--serif); font-size:1.55rem; font-weight:400; }
+.petilla-form .go { width:100%; margin-top:1rem; background:#075965; color:#fff; justify-content:center; font-size:.75rem; letter-spacing:.08em; }
+.petilla-form .petilla-alt { display:block; margin:.7rem auto 0; color:#075965; font-size:.88rem; text-decoration:underline; text-underline-offset:3px; padding:.55rem; }
+.petilla-feedback { margin-top:1rem; background:#e5f7f0; border:1px solid #b9e2d5; border-radius:12px; padding:.9rem; color:#073c46; }
+.petilla-feedback[data-state="error"] { background:#fff2df; border-color:#edd4a7; color:#724416; }
+.petilla-fallback { background:#edf4e9; color:#24464b; padding:1rem 1.2rem; border-radius:16px; margin-top:.85rem; font-size:.9rem; }
+.petilla-fallback a { color:#075965; font-weight:500; }
+@media(max-width:900px){.petilla-layout{grid-template-columns:1fr}.petilla-hero{grid-template-columns:1fr}.petilla-landscape{min-height:235px}.petilla-landscape svg{height:100%}.petilla-page{padding-top:8.5rem}}
+@media(max-width:540px){.petilla-hero{border-radius:22px}.petilla-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.petilla-experience-grid{gap:.65rem}.petilla-exp{padding:.85rem;min-height:0}.petilla-day{grid-template-columns:60px 1fr;gap:.7rem;padding:.7rem}.petilla-hero-actions{gap:.7rem}.petilla-hero .btn{width:100%;justify-content:center}.petilla-form{border-radius:20px}.petilla-form-column{scroll-margin-top:135px}}
 /* Parte legal: ventanas de aceptación y bloque informativo de protección de datos */
 #legalScrim { z-index:120; } #petillaScrim { z-index:110; }
 .legal-modal { max-width:620px; }
@@ -788,39 +838,83 @@ html.locked, html.locked body { overflow: hidden; }
 </main>
 
 <main id="v-petilla" class="view" hidden>
-  <section class="petilla-page pad">
+  <section class="petilla-page">
     <div class="wrap">
-      <header class="petilla-head">
-        <p class="petilla-kicker">LOAK · El ritmo de Cajal · 22–24 enero 2027</p>
-        <h1 class="big">Retiro del sueño <em>y bienestar.</em></h1>
-        <p>Un fin de semana en Petilla de Aragón para comprender tu sueño, desconectar de la rutina y descubrir cómo cuidar tu descanso. Ciencia, naturaleza y bienestar en la cuna de Santiago Ramón y Cajal.</p>
-        <div class="petilla-facts"><span>3 días</span><span>2 noches · pensión completa</span><span>8 plazas de aforo</span></div>
+      <header class="petilla-hero">
+        <div class="petilla-hero-copy">
+          <p class="petilla-kicker">LOAK × El ritmo de Cajal · 22–24 enero 2027 · Petilla de Aragón</p>
+          <h1>Retiro del sueño<br><em>y bienestar.</em></h1>
+          <p>Un fin de semana para comprender tu sueño, desconectar de la rutina y cuidar tu descanso. Ciencia, naturaleza y bienestar en la cuna de Santiago Ramón y Cajal.</p>
+          <div class="petilla-hero-actions">
+            <button type="button" class="btn" id="petillaJump">Solicitar mi plaza ↓</button>
+            <span class="petilla-hero-price"><strong>330 €</strong> / persona</span>
+          </div>
+        </div>
+        <div class="petilla-landscape" aria-hidden="true">
+          <svg viewBox="0 0 500 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="petSky" x1="0" x2="0.8" y1="0" y2="1"><stop stop-color="#073b49"/><stop offset=".62" stop-color="#377f83"/><stop offset="1" stop-color="#d0bc88"/></linearGradient>
+              <linearGradient id="petHill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#74bdad"/><stop offset="1" stop-color="#075965"/></linearGradient>
+              <radialGradient id="petGlow"><stop stop-color="#f8dfa5" stop-opacity=".85"/><stop offset="1" stop-color="#f8dfa5" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="500" height="480" fill="url(#petSky)"/>
+            <g fill="#e1fff4" opacity=".8"><circle cx="32" cy="65" r="1.5"/><circle cx="106" cy="108" r="1.8"/><circle cx="187" cy="36" r="1.5"/><circle cx="230" cy="95" r="1.1"/><circle cx="280" cy="31" r="1.3"/><circle cx="452" cy="63" r="2"/><circle cx="416" cy="142" r="1.2"/><circle cx="342" cy="55" r="1.1"/><circle cx="138" cy="53" r="1.2"/></g>
+            <circle cx="360" cy="106" r="91" fill="url(#petGlow)"/>
+            <path d="M383 54a57 57 0 1 0 27 94 58 58 0 0 1-27-94Z" fill="#f3e7c2"/>
+            <path d="M0 250 70 210 116 241 212 150 280 218 350 180 500 255V480H0Z" fill="#96bbae" opacity=".55"/>
+            <path d="M0 297 106 233 184 285 257 222 328 266 406 205 500 268V480H0Z" fill="url(#petHill)"/>
+            <path d="M0 348C100 280 168 343 250 315S402 278 500 326V480H0Z" fill="#12616b"/>
+            <path d="M0 393C92 351 180 419 286 364S402 352 500 391V480H0Z" fill="#07505c"/>
+            <path d="M0 440C102 392 199 458 296 419S411 410 500 432V480H0Z" fill="#043b49"/>
+            <g fill="#073c46" opacity=".9"><path d="m45 253-24 64h16l-24 54h64l-24-54h16Z"/><path d="m90 302-20 47h13l-21 46h56l-21-46h13Z"/><path d="m456 266-25 66h18l-27 59h68l-27-59h18Z"/></g>
+            <g stroke="#c7edce" fill="none" stroke-width="1.4" opacity=".55" stroke-linecap="round"><path d="M248 350q-10-70 4-120m-2 30-28-30-10-32m38 42 21-40 29-20m-49 90 41-15 17-28m-61 70-35-20-30-4m69-22 6-37m-37 16-22-9-17-25m89 29 32 4 22-13"/><path d="M252 230 246 178 228 152m18 26 15-37 25-16"/></g>
+            <g fill="#d8f6dd" opacity=".6"><circle cx="228" cy="152" r="3"/><circle cx="286" cy="125" r="3"/><circle cx="300" cy="180" r="2.5"/><circle cx="212" cy="198" r="2.5"/><circle cx="309" cy="227" r="3"/><circle cx="332" cy="227" r="2.5"/></g>
+          </svg>
+          <span class="petilla-art-label">Ciencia · Naturaleza · Descanso</span>
+        </div>
       </header>
+      <div class="petilla-facts">
+        <div><strong>22–24 ene.</strong><span>2027 · Fin de semana</span></div>
+        <div><strong>2 noches</strong><span>Alojamiento incluido</span></div>
+        <div><strong>6 comidas</strong><span>Pensión completa</span></div>
+        <div><strong>8 plazas</strong><span>Grupo reducido</span></div>
+      </div>
       <div class="petilla-layout">
         <div class="petilla-details">
+          <h2>¿Qué vas a vivir?</h2>
+          <div class="petilla-experience-grid">
+            <article class="petilla-exp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a8.5 8.5 0 0 1-11-11 8.6 8.6 0 1 0 11 11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg><h3>Comprender el sueño</h3><p>Ritmos biológicos, hábitos y talleres prácticos.</p></article>
+            <article class="petilla-exp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M12 7v7m-6-4 6 3 6-3M12 14l-5 5h10l-5-5"/></svg><h3>Movimiento y calma</h3><p>Yoga, respiración y dinámicas de desconexión.</p></article>
+            <article class="petilla-exp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2-6 8h3l-6 8h18l-6-8h3l-6-8Zm0 16v4"/></svg><h3>Naturaleza y patrimonio</h3><p>Bosque Neuronal y museo de Ramón y Cajal.</p></article>
+            <article class="petilla-exp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6Zm13 1h2a2 2 0 1 1 0 4h-2M9 7c-3-3 3-3 0-5m5 5c-3-3 3-3 0-5"/></svg><h3>Tiempo para ti</h3><p>Tranquilidad, comidas compartidas y descanso.</p></article>
+          </div>
           <h2>Tu fin de semana, día a día</h2>
-          <h3>Viernes 22 · Llegar y desconectar</h3><p>Recepción, dinámicas de presentación, cena de bienvenida y alojamiento.</p>
-          <h3>Sábado 23 · Conocer, experimentar y descansar</h3><p>Desayuno, museo de Ramón y Cajal, recorrido por el Bosque Neuronal, comida, yoga y dinámicas LOAK, cena y alojamiento.</p>
-          <h3>Domingo 24 · Integrar y volver a casa</h3><p>Desayuno, yoga, dinámicas de cierre, comida de despedida y regreso a casa.</p>
-          <p class="petilla-note" style="margin-top:1rem">Programa orientativo. Senderismo y observación de estrellas son actividades adicionales posibles, sujetas a disponibilidad y meteorología.</p>
-          <h2 style="margin-top:2rem">Qué incluye</h2>
-          <ul><li>Dos noches en habitación doble compartida en el Hostal Don Santiago Ramón y Cajal.</li><li>Pensión completa: seis servicios de restauración desde la cena del viernes hasta la comida del domingo.</li><li>Yoga, dinámicas educativas de LOAK y programa de visitas previsto.</li></ul>
-          <p>Desplazamiento hasta Petilla no incluido. Experiencia educativa y de bienestar, no un tratamiento sanitario.</p>
-          <p style="margin-top:1.5rem">¿Dudas? <a href="mailto:loak.salud@gmail.com">loak.salud@gmail.com</a> · <a href="https://wa.me/34688805061" target="_blank" rel="noopener noreferrer">688 80 50 61</a>.</p>
+          <div class="petilla-timeline">
+            <article class="petilla-day"><div class="petilla-day-date"><span>VIE</span><b>22</b><span>ENE</span></div><div><h3>Llegar y desconectar</h3><p>Recepción, presentación, cena de bienvenida y alojamiento.</p></div></article>
+            <article class="petilla-day"><div class="petilla-day-date"><span>SÁB</span><b>23</b><span>ENE</span></div><div><h3>Conocer, experimentar y descansar</h3><p>Desayuno, museo de Ramón y Cajal y Bosque Neuronal. Comida, yoga, dinámicas LOAK, cena y alojamiento.</p></div></article>
+            <article class="petilla-day"><div class="petilla-day-date"><span>DOM</span><b>24</b><span>ENE</span></div><div><h3>Integrar y volver a casa</h3><p>Desayuno, yoga, dinámicas de cierre, comida de despedida y regreso a casa.</p></div></article>
+          </div>
+          <p class="petilla-note">Programa orientativo. Ruta de senderismo y observación de estrellas como posibles actividades adicionales, sujetas a disponibilidad y meteorología.</p>
+          <div class="petilla-includes">
+            <h2>Todo lo que incluye</h2>
+            <ul><li>Dos noches en habitación doble compartida en el Hostal Don Santiago Ramón y Cajal.</li><li>Pensión completa: desde la cena del viernes hasta la comida del domingo.</li><li>Sesiones de yoga y dinámicas educativas de LOAK.</li><li>Programa de visitas y actividades previsto en Petilla.</li></ul>
+            <p class="petilla-note">Desplazamiento no incluido. Experiencia educativa y de bienestar, no un tratamiento sanitario.</p>
+          </div>
+          <p class="petilla-contact">¿Tienes dudas? <a href="mailto:loak.salud@gmail.com">loak.salud@gmail.com</a> · <a href="https://wa.me/34688805061" target="_blank" rel="noopener noreferrer">688 80 50 61</a>.</p>
         </div>
-        <div>
+        <div class="petilla-form-column" id="petillaInscripcion">
           <form class="ctc-form petilla-form" id="petillaForm" name="petilla-2027" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="petilla-2027">
             <input type="hidden" name="version_legal" value="2026-12-18">
             <input type="hidden" name="fecha_aceptacion" id="p-accepted-at" value="">
             <p class="hp" aria-hidden="true"><label>No rellenar <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-            <h2>Solicita tu plaza</h2>
+            <span class="petilla-kicker">Preinscripción · 8 plazas de aforo</span><h2>Solicita tu plaza</h2>
             <p class="petilla-price">330 €</p><p>Por persona · IVA incluido</p>
             <p class="petilla-note">Inscripciones previstas hasta el 10 de enero de 2027. Esta solicitud no implica pago ni reserva confirmada. Te contactaremos para confirmar disponibilidad y comunicar las condiciones.</p>
             <div class="fgrid">
               <div class="field full"><label for="p-name">Nombre y apellidos *</label><input id="p-name" name="nombre" autocomplete="name" required maxlength="120"></div>
               <div class="field"><label for="p-email">Correo electrónico *</label><input id="p-email" type="email" name="email" autocomplete="email" required maxlength="254"></div>
-              <div class="field"><label for="p-tel">Teléfono *</label><input id="p-tel" type="tel" name="telefono" autocomplete="tel" required maxlength="30"></div>
+              <div class="field"><label for="p-tel">Teléfono *</label><input id="p-tel" type="tel" name="telefono" autocomplete="tel" required maxlength="30" minlength="6"></div>
               <div class="field full"><label for="p-count">Número de personas *</label><select id="p-count" name="personas" required><option value="1">1 persona</option><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option><option value="6">6 personas</option><option value="7">7 personas</option><option value="8">8 personas</option></select></div>
               <div class="field full"><label for="p-source">¿Cómo nos has conocido? (opcional)</label><select id="p-source" name="origen"><option value="">Selecciona una opción</option><option>Redes sociales de LOAK</option><option>Fundación Emplea / El Bosque Neuronal</option><option>Rincón del Yoga</option><option>Bilbao Planes y Ocio</option><option>Cartel o recomendación</option><option>Otro</option></select></div>
               <div class="field full petilla-consent"><input type="checkbox" id="p-age" name="mayor_18" value="si" required><label for="p-age">Soy mayor de 18 años. *</label></div>
@@ -831,12 +925,13 @@ html.locked, html.locked body { overflow: hidden; }
               <b>Información básica sobre protección de datos.</b>
               <b>Responsable:</b> Asociación Estudiantil Junior Empresa Doka (NIF G75475392). <b>Finalidad:</b> gestionar tu solicitud de plaza y contactar contigo para confirmar disponibilidad y condiciones. <b>Legitimación:</b> tu consentimiento y las medidas precontractuales que solicitas (art. 6.1.a y 6.1.b RGPD). <b>Destinatarios:</b> Netlify (alojamiento y recepción del formulario) y Google (correo electrónico), como encargados del tratamiento; si se confirma tu plaza, los proveedores de alojamiento y restauración, solo con los datos imprescindibles. <b>Derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad en <a href="mailto:loak.salud@gmail.com">loak.salud@gmail.com</a>, y reclamación ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">AEPD</a>. Más información en la <a href="#privacidad" target="_blank" rel="noopener">política de privacidad</a>.
             </div>
-            <p class="petilla-note">Importe orientativo del grupo: <strong id="petillaTotal">330 €</strong>. No se realiza ningún cargo.</p>
+            <div class="petilla-total"><span>Importe del grupo<br>No se realiza ningún cargo.</span><strong id="petillaTotal">330 €</strong></div>
             <button type="submit" class="btn go" id="petillaSubmit">Solicitar plaza</button>
+            <button type="button" class="petilla-alt" id="petillaWhatsApp">Prefiero enviar mi solicitud por WhatsApp</button>
             <p id="petillaStatus" class="petilla-feedback" role="status" aria-live="polite" hidden></p>
           </form>
           <p id="petillaClosed" class="petilla-feedback" hidden>El plazo previsto de inscripción ha terminado. Consulta disponibilidad por <a href="mailto:loak.salud@gmail.com">correo electrónico</a>.</p>
-          <p class="petilla-note" style="margin-top:1rem">Si tienes problemas con el formulario, solicita tu plaza directamente por <a href="mailto:loak.salud@gmail.com?subject=Solicitud%20de%20plaza%20Petilla">correo</a> o <a href="https://wa.me/34688805061?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20retiro%20de%20Petilla" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+          <div class="petilla-fallback"><strong>¿Necesitas ayuda?</strong><br>También puedes contactar con LOAK por <a href="mailto:loak.salud@gmail.com?subject=Solicitud%20de%20plaza%20Petilla">correo</a> o <a href="https://wa.me/34688805061?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20retiro%20de%20Petilla" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</div>
         </div>
       </div>
     </div>
@@ -1568,6 +1663,7 @@ const petillaForm = document.getElementById("petillaForm");
 const petillaButton = document.getElementById("petillaSubmit");
 const petillaStatus = document.getElementById("petillaStatus");
 const petillaCount = document.getElementById("p-count");
+const petillaWA = document.getElementById("petillaWhatsApp");
 const petillaDeadline = new Date("2027-01-11T00:00:00+01:00");
 const petillaClosed = () => Date.now() >= petillaDeadline.getTime();
 function petillaCheckDeadline() {
@@ -1575,12 +1671,36 @@ function petillaCheckDeadline() {
   if (closed) {
     petillaForm.hidden = true;
     document.getElementById("petillaClosed").hidden = false;
+    document.getElementById("petillaJump").textContent = "Consultar disponibilidad ↓";
     document.querySelectorAll("[data-petilla-promo]").forEach(el => { el.hidden = true; });
   }
   return closed;
 }
-petillaCount.addEventListener("change", () => {
+function petillaMessage(message,state) {
+  petillaStatus.hidden = false;
+  petillaStatus.dataset.state = state;
+  petillaStatus.textContent = message;
+}
+function petillaUpdateTotal() {
   document.getElementById("petillaTotal").textContent = (330 * Number(petillaCount.value)).toLocaleString("es-ES") + " €";
+}
+document.getElementById("petillaJump").addEventListener("click", () => document.getElementById("petillaInscripcion").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+petillaCount.addEventListener("change", petillaUpdateTotal);
+function petillaValid() {
+  if (petillaCheckDeadline()) return false;
+  const name = document.getElementById("p-name");
+  const phone = document.getElementById("p-tel");
+  name.setCustomValidity(name.value.trim().length < 2 ? "Introduce tu nombre y apellidos." : "");
+  phone.setCustomValidity(phone.value.replace(/\D/g,"").length < 6 ? "Introduce un teléfono de contacto válido." : "");
+  return petillaForm.reportValidity();
+}
+["p-name","p-tel"].forEach(id => document.getElementById(id).addEventListener("input", e => e.target.setCustomValidity("")));
+petillaWA.addEventListener("click", () => {
+  if (!petillaValid()) return;
+  const data = new FormData(petillaForm);
+  const msg = ["Hola LOAK, quiero solicitar plaza para el retiro de Petilla (22–24 enero 2027).","Nombre: "+data.get("nombre"),"Email: "+data.get("email"),"Teléfono: "+data.get("telefono"),"Personas: "+data.get("personas"),"Origen: "+(data.get("origen")||"No indicado"),"Soy mayor de 18 años, he leído el aviso legal, las condiciones y la política de privacidad, y entiendo que la plaza está pendiente de confirmación."].join("\n");
+  window.open("https://wa.me/34688805061?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
+  petillaMessage("Se ha abierto WhatsApp con tu solicitud. Pulsa Enviar en WhatsApp para que nos llegue. Tu plaza sigue pendiente de confirmación.","info");
 });
 const petillaScrim = document.getElementById("petillaScrim");
 function openPetillaConfirm() {
@@ -1593,11 +1713,10 @@ function closePetillaConfirm() {
 }
 petillaForm.addEventListener("submit", e => {
   e.preventDefault();
-  if (petillaCheckDeadline() || !petillaForm.reportValidity()) return;
-  // Netlify removes this attribute when it detects the static form at build time.
+  if (!petillaValid()) return;
+  // Netlify removes data-netlify on successful static-form detection.
   if (petillaForm.hasAttribute("data-netlify")) {
-    petillaStatus.hidden = false;
-    petillaStatus.textContent = "El formulario no está disponible en este despliegue. Solicita tu plaza por correo o WhatsApp.";
+    petillaMessage("El envío web no está habilitado en este despliegue. Conservamos tus datos en pantalla: usa el botón de WhatsApp para enviarnos la solicitud.","error");
     return;
   }
   openPetillaConfirm();
@@ -1612,17 +1731,31 @@ async function sendPetilla() {
   document.getElementById("p-accepted-at").value = new Date().toISOString();
   petillaStatus.hidden = false;
   petillaButton.disabled = true;
-  petillaStatus.textContent = "Enviando solicitud…";
+  petillaWA.disabled = true;
+  petillaForm.setAttribute("aria-busy","true");
+  petillaButton.textContent = "Enviando…";
+  petillaMessage("Enviando solicitud…","info");
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(),20000);
   try {
-    const response = await fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(new FormData(petillaForm)).toString()});
+    const formData = new FormData(petillaForm);
+    // Keep the correct form name even if Netlify injects its own hidden field.
+    const params = new URLSearchParams(formData);
+    params.set("form-name","petilla-2027");
+    const response = await fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:params.toString(), signal:controller.signal});
     if (!response.ok) throw new Error("Error de envío");
     petillaForm.reset();
-    document.getElementById("petillaTotal").textContent = "330 €";
-    petillaStatus.textContent = "Solicitud recibida. Nos pondremos en contacto contigo para confirmar disponibilidad, condiciones y pago. Tu plaza todavía no está confirmada.";
+    petillaUpdateTotal();
+    petillaMessage("¡Solicitud recibida! Nos pondremos en contacto contigo para confirmar disponibilidad, condiciones y pago. Tu plaza todavía no está confirmada.","success");
     petillaButton.textContent = "Solicitud enviada";
   } catch (error) {
-    petillaStatus.textContent = "No hemos podido confirmar el envío. Inténtalo de nuevo o escríbenos a loak.salud@gmail.com.";
+    petillaMessage("No hemos podido confirmar el envío. Tus datos siguen en el formulario. Puedes reintentarlo o enviar la solicitud por WhatsApp.","error");
+    petillaButton.textContent = "Solicitar plaza";
     petillaButton.disabled = false;
+    petillaWA.disabled = false;
+  } finally {
+    clearTimeout(timeout);
+    petillaForm.removeAttribute("aria-busy");
   }
 }
 petillaCheckDeadline();
