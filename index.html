@@ -168,19 +168,19 @@ section { scroll-margin-top: 70px; }
   position: absolute; inset: -6% -3% -3% -3%;
   background: #03181f; z-index: 1; will-change: transform;
 }
-/* Collage de vídeos del sueño (cielo, luna, aurora, amanecer, colinas) */
+/* Collage de vídeos del sueño (cielo estrellado, luna, aurora, yoga al atardecer) */
 .hero-collage { position: absolute; inset: 0; padding: 10px; display: grid; gap: 10px;
-  grid-template-columns: 1.15fr .85fr 1fr .9fr; grid-template-rows: 1fr 1fr;
-  grid-template-areas: "a a b c" "d e e c"; }
+  grid-template-columns: 1.1fr .9fr 1fr; grid-template-rows: 1fr 1fr;
+  grid-template-areas: "a a c" "b d c"; }
 .hero-collage .tile { position: relative; overflow: hidden; border-radius: 22px; background: #072a33; }
 .hero-collage .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-collage .tile::after { content: ""; position: absolute; inset: 0; background: rgba(4,48,58,.3); pointer-events: none; }
 .hero-collage .t1 { grid-area: a; } .hero-collage .t2 { grid-area: b; } .hero-collage .t3 { grid-area: c; }
-.hero-collage .t4 { grid-area: d; } .hero-collage .t5 { grid-area: e; }
+.hero-collage .t4 { grid-area: d; }
 .hero-sky::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(3,24,31,.62), rgba(3,24,31,.28) 70%, rgba(3,24,31,.18)); }
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(3,24,31,.74), rgba(3,24,31,.38) 70%, rgba(3,24,31,.18)); }
 @media (max-width: 720px) {
-  .hero-collage { grid-template-columns: 1fr 1fr; grid-template-rows: 1.2fr 1fr 1fr; grid-template-areas: "a a" "b c" "d e"; }
+  .hero-collage { grid-template-columns: 1fr 1fr; grid-template-rows: 1.1fr 1fr 1fr; grid-template-areas: "a a" "b c" "d d"; }
 }
 .hero-inner {
   position: absolute; inset: 0; z-index: 2; padding: 0 var(--x);
@@ -728,13 +728,12 @@ html.locked, html.locked body { overflow: hidden; }
         <div class="tile t1"><video data-bg muted loop playsinline preload="none" poster="./video/noche.jpg" src="./video/noche.mp4" aria-hidden="true" tabindex="-1"></video></div>
         <div class="tile t2"><video data-bg muted loop playsinline preload="none" poster="./video/luna.jpg" src="./video/luna.mp4" aria-hidden="true" tabindex="-1"></video></div>
         <div class="tile t3"><video data-bg muted loop playsinline preload="none" poster="./video/aurora.jpg" src="./video/aurora.mp4" aria-hidden="true" tabindex="-1"></video></div>
-        <div class="tile t4"><video data-bg muted loop playsinline preload="none" poster="./video/colinas.jpg" src="./video/colinas.mp4" aria-hidden="true" tabindex="-1"></video></div>
-        <div class="tile t5"><video data-bg muted loop playsinline preload="none" poster="./video/amanecer.jpg" src="./video/amanecer.mp4" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="tile t4"><video data-bg muted loop playsinline preload="none" poster="./video/yoga.jpg" src="./video/yoga.mp4" aria-hidden="true" tabindex="-1"></video></div>
       </div>
     </div>
     <div class="hero-inner" id="heroInner">
       <div class="hero-logo">Loak</div>
-      <h1 class="hero-title">El día empieza <em>al despertar.</em></h1>
+      <h1 class="hero-title">El sueño empieza <em>al despertar.</em></h1>
       <button type="button" class="hero-enter" id="enter">Entrar <span aria-hidden="true">↓</span></button>
     </div>
     <div class="hero-fade" id="heroFade" aria-hidden="true"></div>
